@@ -1,0 +1,848 @@
+{
+  "pm-kisan": [
+    {
+      "id": "has_land",
+      "q": {
+        "en": "Does your family own cultivable farmland recorded in state land records?",
+        "hi": "क्या आपके परिवार के नाम राज्य के भू-अभिलेखों में खेती योग्य ज़मीन दर्ज है?",
+        "mr": "आपल्या कुटुंबाच्या नावावर राज्याच्या जमीन नोंदींमध्ये शेतीयोग्य जमीन नोंदलेली आहे का?",
+        "gu": "શું તમારા પરિવારના નામે રાજ્યના જમીન રેકોર્ડમાં ખેતીલાયક જમીન નોંધાયેલી છે?",
+        "bn": "আপনার পরিবারের নামে কি রাজ্য ভূমি রেকর্ডে চাষযোগ্য জমি নথিভুক্ত আছে?",
+        "ta": "உங்கள் குடும்பத்தின் பெயரில் மாநில நிலப் பதிவுகளில் பயிரிடக்கூடிய நிலம் பதிவு செய்யப்பட்டுள்ளதா?",
+        "te": "మీ కుటుంబం పేరుతో రాష్ట్ర భూ రికార్డుల్లో సాగు చేయదగిన భూమి నమోదై ఉందా?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬದ ಹೆಸರಿನಲ್ಲಿ ರಾಜ್ಯ ಭೂ ದಾಖಲೆಗಳಲ್ಲಿ ಕೃಷಿಗೆ ಯೋಗ್ಯ ಭೂಮಿ ದಾಖಲಾಗಿದೆಯೇ?",
+        "ml": "നിങ്ങളുടെ കുടുംബത്തിന്റെ പേരിൽ സംസ്ഥാന ഭൂമി രേഖകളിൽ കൃഷിയോഗ്യമായ ഭൂമി രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടോ?",
+        "pa": "ਕੀ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੇ ਨਾਮ ’ਤੇ ਰਾਜ ਦੇ ਜ਼ਮੀਨੀ ਰਿਕਾਰਡਾਂ ਵਿੱਚ ਖੇਤੀਯੋਗ ਜ਼ਮੀਨ ਦਰਜ ਹੈ?",
+        "ur": "کیا آپ کے خاندان کے نام پر ریاستی زمین کے ریکارڈ میں قابلِ کاشت زمین درج ہے؟"
+      },
+      "expect": "yes"
+    },
+    {
+      "id": "no_govt_job",
+      "q": {
+        "en": "Is everyone in the family a non-government-employee / not an income-tax payer?",
+        "hi": "क्या परिवार में सभी लोग सरकारी कर्मचारी/आयकरदाता नहीं हैं?",
+        "mr": "कुटुंबातील सर्वजण सरकारी कर्मचारी/आयकरदाते नाहीत का?",
+        "gu": "શું તમારા પરિવારના બધા સભ્યો સરકારી કર્મચારી નથી અને આવકવેરો ભરતા નથી?",
+        "bn": "আপনার পরিবারের সবাই কি সরকারি কর্মচারী নন এবং আয়করদাতা নন?",
+        "ta": "உங்கள் குடும்பத்தில் அனைவரும் அரசு ஊழியர்கள் அல்ல, மேலும் வருமானவரி செலுத்துபவர்கள் அல்லவா?",
+        "te": "మీ కుటుంబంలోని అందరూ ప్రభుత్వ ఉద్యోగులు కాదా మరియు ఆదాయపు పన్ను చెల్లించరా?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬದ ಎಲ್ಲರೂ ಸರ್ಕಾರಿ ನೌಕರರಲ್ಲ ಮತ್ತು ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿದಾರರಲ್ಲವೇ?",
+        "ml": "നിങ്ങളുടെ കുടുംബത്തിലെ എല്ലാവരും സർക്കാർ ജീവനക്കാരല്ലെന്നും ആദായനികുതി അടയ്ക്കുന്നവരല്ലെന്നും ഉറപ്പാണോ?",
+        "pa": "ਕੀ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਵਿੱਚ ਕੋਈ ਵੀ ਸਰਕਾਰੀ ਕਰਮਚਾਰੀ ਜਾਂ ਆਮਦਨ ਕਰਦਾਤਾ ਨਹੀਂ ਹੈ?",
+        "ur": "کیا آپ کے خاندان میں کوئی بھی سرکاری ملازم یا انکم ٹیکس دہندہ نہیں ہے؟"
+      },
+      "expect": "yes"
+    },
+    {
+      "id": "has_aadhaar_bank",
+      "q": {
+        "en": "Do you have an Aadhaar-linked bank account?",
+        "hi": "क्या आपके पास आधार से जुड़ा बैंक खाता है?",
+        "mr": "आपल्याकडे आधार-लिंक केलेले बँक खाते आहे का?",
+        "gu": "શું તમારી પાસે આધાર સાથે જોડાયેલું બેંક ખાતું છે?",
+        "bn": "আপনার কি আধারের সঙ্গে সংযুক্ত ব্যাংক অ্যাকাউন্ট আছে?",
+        "ta": "உங்களிடம் ஆதாருடன் இணைக்கப்பட்ட வங்கிக் கணக்கு உள்ளதா?",
+        "te": "మీకు ఆధార్‌తో అనుసంధానమైన బ్యాంకు ఖాతా ఉందా?",
+        "kn": "ನಿಮ್ಮ ಬಳಿ ಆಧಾರ್‌ಗೆ ಲಿಂಕ್ ಮಾಡಿರುವ ಬ್ಯಾಂಕ್ ಖಾತೆ ಇದೆಯೇ?",
+        "ml": "നിങ്ങൾക്ക് ആധാറുമായി ബന്ധിപ്പിച്ച ബാങ്ക് അക്കൗണ്ട് ഉണ്ടോ?",
+        "pa": "ਕੀ ਤੁਹਾਡੇ ਕੋਲ ਆਧਾਰ ਨਾਲ ਜੁੜਿਆ ਬੈਂਕ ਖਾਤਾ ਹੈ?",
+        "ur": "کیا آپ کے پاس آدھار سے منسلک بینک اکاؤنٹ ہے؟"
+      },
+      "expect": "yes"
+    }
+  ],
+  "pmay-g": [
+    {
+      "id": "no_pucca_house",
+      "q": {
+        "en": "Does your family currently not have a pucca (permanent, solid) house?",
+        "hi": "क्या आपके परिवार के पास फिलहाल पक्का मकान नहीं है?",
+        "mr": "आपल्या कुटुंबाकडे सध्या पक्के घर नाही का?",
+        "gu": "શું તમારા પરિવાર પાસે હાલમાં પક્કું ઘર નથી?",
+        "bn": "আপনার পরিবারের কি বর্তমানে পাকা বাড়ি নেই?",
+        "ta": "உங்கள் குடும்பத்திடம் தற்போது பக்கா (நிலையான) வீடு இல்லையா?",
+        "te": "మీ కుటుంబానికి ప్రస్తుతం పక్కా (శాశ్వత) ఇల్లు లేదా?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬದ ಬಳಿ ಪ್ರಸ್ತುತ ಪಕ್ಕಾ (ಶಾಶ್ವತ) ಮನೆ ಇಲ್ಲವೇ?",
+        "ml": "നിങ്ങളുടെ കുടുംബത്തിന് നിലവിൽ പക്കാ (സ്ഥിരമായ) വീട് ഇല്ലേ?",
+        "pa": "ਕੀ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਕੋਲ ਇਸ ਵੇਲੇ ਪੱਕਾ ਘਰ ਨਹੀਂ ਹੈ?",
+        "ur": "کیا آپ کے خاندان کے پاس اس وقت پکا مکان نہیں ہے؟"
+      },
+      "expect": "yes"
+    },
+    {
+      "id": "in_secc_list",
+      "q": {
+        "en": "Has your household been surveyed / listed under SECC or Awaas+ by the Gram Panchayat?",
+        "hi": "क्या आपके परिवार का ग्राम पंचायत द्वारा SECC या आवास+ के तहत सर्वेक्षण/सूचीकरण हुआ है?",
+        "mr": "आपल्या कुटुंबाचे ग्रामपंचायतीमार्फत SECC किंवा आवास+ अंतर्गत सर्वेक्षण/नोंदणी झाली आहे का?",
+        "gu": "શું ગ્રામ પંચાયત દ્વારા તમારું ઘર SECC અથવા Awaas+ હેઠળ સર્વે/યાદીમાં સામેલ થયું છે?",
+        "bn": "গ্রাম পঞ্চায়েতের মাধ্যমে কি আপনার পরিবার SECC বা Awaas+ সমীক্ষা/তালিকায় অন্তর্ভুক্ত হয়েছে?",
+        "ta": "கிராம பஞ்சாயத்து மூலம் உங்கள் குடும்பம் SECC அல்லது Awaas+ கணக்கெடுப்பு/பட்டியலில் சேர்க்கப்பட்டுள்ளதா?",
+        "te": "గ్రామ పంచాయతీ ద్వారా మీ కుటుంబం SECC లేదా Awaas+ సర్వే/జాబితాలో ఉందా?",
+        "kn": "ಗ್ರಾಮ ಪಂಚಾಯತ್ ಮೂಲಕ ನಿಮ್ಮ ಕುಟುಂಬವನ್ನು SECC ಅಥವಾ Awaas+ ಸಮೀಕ್ಷೆ/ಪಟ್ಟಿಯಲ್ಲಿ ಸೇರಿಸಲಾಗಿದೆಯೇ?",
+        "ml": "ഗ്രാമ പഞ്ചായത്തിന്റെ വഴി നിങ്ങളുടെ കുടുംബം SECC അല്ലെങ്കിൽ Awaas+ സർവേ/പട്ടികയിൽ ഉൾപ്പെട്ടിട്ടുണ്ടോ?",
+        "pa": "ਕੀ ਗ੍ਰਾਮ ਪੰਚਾਇਤ ਵੱਲੋਂ ਤੁਹਾਡਾ ਪਰਿਵਾਰ SECC ਜਾਂ Awaas+ ਸਰਵੇ/ਸੂਚੀ ਵਿੱਚ ਦਰਜ ਕੀਤਾ ਗਿਆ ਹੈ?",
+        "ur": "کیا گرام پنچایت کے ذریعے آپ کا خاندان SECC یا Awaas+ سروے/فہرست میں شامل ہے؟"
+      },
+      "expect": "yes"
+    },
+    {
+      "id": "no_other_housing_scheme",
+      "q": {
+        "en": "Are you not already receiving help from another government housing scheme?",
+        "hi": "क्या आप पहले से किसी अन्य सरकारी आवास योजना का लाभ नहीं ले रहे हैं?",
+        "mr": "आपण आधीच दुसऱ्या सरकारी घरकुल योजनेचा लाभ घेत नाही आहात का?",
+        "gu": "શું તમે પહેલેથી બીજી સરકારી આવાસ યોજનાની મદદ મેળવી રહ્યા નથી?",
+        "bn": "আপনি কি ইতিমধ্যে অন্য কোনো সরকারি আবাসন প্রকল্পের সুবিধা নিচ্ছেন না?",
+        "ta": "நீங்கள் ஏற்கனவே வேறு அரசு வீட்டு திட்டத்தின் உதவியைப் பெறவில்லையா?",
+        "te": "మీరు ఇప్పటికే మరో ప్రభుత్వ గృహ పథకం నుంచి సహాయం పొందడం లేదు కదా?",
+        "kn": "ನೀವು ಈಗಾಗಲೇ ಬೇರೆ ಸರ್ಕಾರಿ ವಸತಿ ಯೋಜನೆಯ ಸಹಾಯ ಪಡೆಯುತ್ತಿಲ್ಲವೇ?",
+        "ml": "നിങ്ങൾ ഇതിനകം മറ്റൊരു സർക്കാർ ഭവന പദ്ധതിയുടെ സഹായം സ്വീകരിക്കുന്നില്ലേ?",
+        "pa": "ਕੀ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ ਸਰਕਾਰੀ ਆਵਾਸ ਯੋਜਨਾ ਦਾ ਲਾਭ ਨਹੀਂ ਲੈ ਰਹੇ?",
+        "ur": "کیا آپ پہلے ہی کسی دوسری سرکاری رہائشی اسکیم سے فائدہ نہیں لے رہے؟"
+      },
+      "expect": "yes"
+    }
+  ],
+  "pmjay": [
+    {
+      "id": "deprived_category",
+      "q": {
+        "en": "Does your household match a deprived/vulnerable category (e.g. kutcha single-room home, no able-bodied earning adult, landless labour) or are you a senior citizen aged 70+?",
+        "hi": "क्या आपका परिवार वंचित/असुरक्षित श्रेणी में आता है (जैसे एक कमरे का कच्चा घर, कोई सक्षम कमाने वाला वयस्क नहीं, भूमिहीन मजदूर) या क्या आप 70+ आयु के वरिष्ठ नागरिक हैं?",
+        "mr": "आपले कुटुंब वंचित/असुरक्षित प्रवर्गात मोडते का (उदा. एक खोलीचे कच्चे घर, सक्षम कमावता प्रौढ नाही, भूमिहीन मजूर) किंवा आपण 70+ वयाचे ज्येष्ठ नागरिक आहात का?",
+        "gu": "શું તમારું પરિવાર વંચિત/નબળા વર્ગમાં આવે છે અથવા તમે 70 વર્ષથી વધુ ઉંમરના વરિષ્ઠ નાગરિક છો?",
+        "bn": "আপনার পরিবার কি বঞ্চিত/ঝুঁকিপূর্ণ শ্রেণিতে পড়ে, অথবা আপনি কি ৭০ বছরের বেশি বয়সী প্রবীণ নাগরিক?",
+        "ta": "உங்கள் குடும்பம் பின்தங்கிய/பாதிக்கப்படக்கூடிய பிரிவில் உள்ளதா அல்லது நீங்கள் 70 வயதுக்கு மேற்பட்ட மூத்த குடிமகனா?",
+        "te": "మీ కుటుంబం వెనుకబడిన/బలహీన వర్గంలోకి వస్తుందా లేదా మీరు 70+ వయస్సు ఉన్న సీనియర్ సిటిజన్‌వా?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬವು ವಂಚಿತ/ದುರ್ಬಲ ವರ್ಗಕ್ಕೆ ಸೇರಿತ್ತೇ ಅಥವಾ ನೀವು 70+ ವಯಸ್ಸಿನ ಹಿರಿಯ ನಾಗರಿಕರೇ?",
+        "ml": "നിങ്ങളുടെ കുടുംബം പിന്നാക്ക/ദുർബല വിഭാഗത്തിൽപ്പെടുന്നുണ്ടോ, അല്ലെങ്കിൽ നിങ്ങൾ 70 വയസ്സിന് മുകളിലുള്ള മുതിർന്ന പൗരനാണോ?",
+        "pa": "ਕੀ ਤੁਹਾਡਾ ਪਰਿਵਾਰ ਵੰਚਿਤ/ਕਮਜ਼ੋਰ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਆਉਂਦਾ ਹੈ ਜਾਂ ਤੁਸੀਂ 70+ ਉਮਰ ਦੇ ਸੀਨੀਅਰ ਨਾਗਰਿਕ ਹੋ?",
+        "ur": "کیا آپ کا خاندان محروم/کمزور زمرے میں آتا ہے یا آپ 70 سال سے زیادہ عمر کے بزرگ شہری ہیں؟"
+      },
+      "expect": "yes"
+    },
+    {
+      "id": "no_duplicate_cover",
+      "q": {
+        "en": "Are you not already covered under CGHS/ESIC for the same benefit?",
+        "hi": "क्या आप पहले से CGHS/ESIC के तहत उसी लाभ के लिए कवर नहीं हैं?",
+        "mr": "आपण आधीच CGHS/ESIC अंतर्गत त्याच लाभासाठी समाविष्ट नाही आहात का?",
+        "gu": "શું તમે પહેલેથી જ એ જ લાભ માટે CGHS/ESIC હેઠળ આવરી લેવાયેલા નથી?",
+        "bn": "আপনি কি একই সুবিধার জন্য ইতিমধ্যে CGHS/ESIC-এর আওতায় নেই?",
+        "ta": "அதே நலனுக்காக நீங்கள் ஏற்கனவே CGHS/ESIC கீழ் காப்பீடு செய்யப்பட்டிருக்கவில்லையா?",
+        "te": "అదే ప్రయోజనం కోసం మీరు ఇప్పటికే CGHS/ESIC పరిధిలో లేరా?",
+        "kn": "ಅದೇ ಪ್ರಯೋಜನಕ್ಕಾಗಿ ನೀವು ಈಗಾಗಲೇ CGHS/ESIC ಅಡಿಯಲ್ಲಿ ಒಳಗೊಂಡಿಲ್ಲವೇ?",
+        "ml": "അതേ ആനുകൂല്യത്തിനായി നിങ്ങൾ ഇതിനകം CGHS/ESIC പരിധിയിൽ ഉൾപ്പെട്ടിട്ടില്ലേ?",
+        "pa": "ਕੀ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਉਸੇ ਲਾਭ ਲਈ CGHS/ESIC ਅਧੀਨ ਕਵਰ ਨਹੀਂ ਹੋ?",
+        "ur": "کیا آپ اسی فائدے کے لیے پہلے ہی CGHS/ESIC کے تحت شامل نہیں ہیں؟"
+      },
+      "expect": "yes"
+    }
+  ],
+  "ujjwala": [
+    {
+      "id": "is_woman_bpl",
+      "q": {
+        "en": "Are you a woman aged 18+ from a poor/BPL household?",
+        "hi": "क्या आप गरीब/बीपीएल परिवार की 18+ आयु की महिला हैं?",
+        "mr": "आपण गरीब/बीपीएल कुटुंबातील 18+ वयाच्या महिला आहात का?",
+        "gu": "શું તમે ગરીબ/BPL પરિવારની 18 વર્ષ કે તેથી વધુ ઉંમરની મહિલા છો?",
+        "bn": "আপনি কি দরিদ্র/BPL পরিবারের ১৮ বছর বা তার বেশি বয়সী মহিলা?",
+        "ta": "நீங்கள் ஏழை/BPL குடும்பத்தைச் சேர்ந்த 18 வயது அல்லது அதற்கு மேற்பட்ட பெண்ணா?",
+        "te": "మీరు పేద/BPL కుటుంబానికి చెందిన 18+ వయస్సు గల మహిళా?",
+        "kn": "ನೀವು ಬಡ/BPL ಕುಟುಂಬದ 18+ ವಯಸ್ಸಿನ ಮಹಿಳೆಯೇ?",
+        "ml": "നിങ്ങൾ ദരിദ്ര/BPL കുടുംബത്തിലെ 18 വയസ്സിന് മുകളിലുള്ള സ്ത്രീയാണോ?",
+        "pa": "ਕੀ ਤੁਸੀਂ ਗਰੀਬ/BPL ਪਰਿਵਾਰ ਦੀ 18 ਸਾਲ ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਉਮਰ ਦੀ ਔਰਤ ਹੋ?",
+        "ur": "کیا آپ غریب/BPL خاندان سے تعلق رکھنے والی 18 سال یا اس سے زیادہ عمر کی خاتون ہیں؟"
+      },
+      "expect": "yes"
+    },
+    {
+      "id": "no_existing_lpg",
+      "q": {
+        "en": "Does no one in your family already have an LPG connection under this ration card?",
+        "hi": "क्या आपके परिवार में इस राशन कार्ड के तहत किसी के पास पहले से एलपीजी कनेक्शन नहीं है?",
+        "mr": "आपल्या कुटुंबात या रेशन कार्डखाली कोणाकडेही आधीच एलपीजी जोडणी नाही का?",
+        "gu": "શું તમારા પરિવારના કોઈ સભ્યના નામે આ રેશન કાર્ડ હેઠળ પહેલેથી LPG કનેક્શન નથી?",
+        "bn": "এই রেশন কার্ডের অধীনে আপনার পরিবারের কারও নামে কি ইতিমধ্যে LPG সংযোগ নেই?",
+        "ta": "இந்த ரேஷன் கார்டின் கீழ் உங்கள் குடும்பத்தில் யாருடைய பெயரிலும் ஏற்கனவே LPG இணைப்பு இல்லையா?",
+        "te": "ఈ రేషన్ కార్డు కింద మీ కుటుంబంలోని ఎవరి పేరుపైనా ఇప్పటికే LPG కనెక్షన్ లేదా?",
+        "kn": "ಈ ರೇಷನ್ ಕಾರ್ಡ್ ಅಡಿಯಲ್ಲಿ ನಿಮ್ಮ ಕುಟುಂಬದ ಯಾರ ಹೆಸರಲ್ಲೂ ಈಗಾಗಲೇ LPG ಸಂಪರ್ಕ ಇಲ್ಲವೇ?",
+        "ml": "ഈ റേഷൻ കാർഡിന് കീഴിൽ നിങ്ങളുടെ കുടുംബത്തിലെ ആരുടെയും പേരിൽ ഇതിനകം LPG കണക്ഷൻ ഇല്ലേ?",
+        "pa": "ਕੀ ਇਸ ਰਾਸ਼ਨ ਕਾਰਡ ਹੇਠ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੇ ਕਿਸੇ ਮੈਂਬਰ ਦੇ ਨਾਮ ’ਤੇ ਪਹਿਲਾਂ ਹੀ LPG ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਹੈ?",
+        "ur": "کیا اس راشن کارڈ کے تحت آپ کے خاندان کے کسی فرد کے نام پہلے سے LPG کنکشن نہیں ہے؟"
+      },
+      "expect": "yes"
+    }
+  ],
+  "sukanya-samriddhi": [
+    {
+      "id": "girl_under_10",
+      "q": {
+        "en": "Is the girl child below 10 years of age?",
+        "hi": "क्या बालिका की आयु 10 वर्ष से कम है?",
+        "mr": "मुलीचे वय 10 वर्षांपेक्षा कमी आहे का?",
+        "gu": "શું બાળકીની ઉંમર 10 વર્ષથી ઓછી છે?",
+        "bn": "কন্যাশিশুটির বয়স কি ১০ বছরের কম?",
+        "ta": "பெண் குழந்தையின் வயது 10 ஆண்டுகளுக்கு குறைவா?",
+        "te": "బాలిక వయస్సు 10 సంవత్సరాల కంటే తక్కువగా ఉందా?",
+        "kn": "ಹೆಣ್ಣುಮಗುವಿನ ವಯಸ್ಸು 10 ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆಯೇ?",
+        "ml": "പെൺകുട്ടിയുടെ പ്രായം 10 വയസ്സിൽ താഴെയാണോ?",
+        "pa": "ਕੀ ਬੱਚੀ ਦੀ ਉਮਰ 10 ਸਾਲ ਤੋਂ ਘੱਟ ਹੈ?",
+        "ur": "کیا بچی کی عمر 10 سال سے کم ہے؟"
+      },
+      "expect": "yes"
+    },
+    {
+      "id": "within_account_limit",
+      "q": {
+        "en": "Would this be the 1st or 2nd Sukanya Samriddhi account for your family (3rd only for twins/triplets)?",
+        "hi": "क्या यह आपके परिवार का पहला या दूसरा सुकन्या समृद्धि खाता होगा (तीसरा केवल जुड़वां/तीन बच्चों के लिए)?",
+        "mr": "हे आपल्या कुटुंबाचे पहिले किंवा दुसरे सुकन्या समृद्धी खाते असेल का (तिसरे फक्त जुळ्या/तिळ्या मुलांसाठी)?",
+        "gu": "શું આ તમારા પરિવારનું પહેલું અથવા બીજું સુકન્યા સમૃદ્ધિ ખાતું હશે (ત્રીજું માત્ર જોડિયા/ત્રિપુટ માટે)?",
+        "bn": "এটি কি আপনার পরিবারের প্রথম বা দ্বিতীয় সুকন্যা সমৃদ্ধি অ্যাকাউন্ট হবে (তৃতীয়টি শুধু যমজ/ত্রয়ীর ক্ষেত্রে)?",
+        "ta": "இது உங்கள் குடும்பத்தின் 1வது அல்லது 2வது சுகன்யா சம்ருத்தி கணக்கா (3வது மட்டும் இரட்டையர்/மூவருக்காக)?",
+        "te": "ఇది మీ కుటుంబానికి 1వ లేదా 2వ సుకన్య సమృద్ధి ఖాతా అవుతుందా (3వది కేవలం కవలలు/ముగ్గురు పిల్లలైతే)?",
+        "kn": "ಇದು ನಿಮ್ಮ ಕುಟುಂಬದ 1ನೇ ಅಥವಾ 2ನೇ ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ ಖಾತೆಯೇ (3ನೇದು ಜೋಡಿ/ಮೂರು ಮಕ್ಕಳ ಸಂದರ್ಭದಲ್ಲಿ ಮಾತ್ರ)?",
+        "ml": "ഇത് നിങ്ങളുടെ കുടുംബത്തിലെ ആദ്യത്തെയോ രണ്ടാമത്തെയോ സുകന്യ സമൃദ്ധി അക്കൗണ്ടാണോ (മൂന്നാമത്തേത് ഇരട്ടകൾ/മൂന്നു കുട്ടികൾക്ക് മാത്രം)?",
+        "pa": "ਕੀ ਇਹ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦਾ ਪਹਿਲਾ ਜਾਂ ਦੂਜਾ ਸੁਕੰਨਿਆ ਸਮ੍ਰਿੱਧੀ ਖਾਤਾ ਹੋਵੇਗਾ (ਤੀਜਾ ਸਿਰਫ਼ ਜੁੜਵਾਂ/ਤਿੰਨ ਬੱਚਿਆਂ ਲਈ)?",
+        "ur": "کیا یہ آپ کے خاندان کا پہلا یا دوسرا سکنیہ سمردھی اکاؤنٹ ہوگا (تیسرا صرف جڑواں/تین بچوں کی صورت میں)؟"
+      },
+      "expect": "yes"
+    }
+  ],
+  "nsp-scholarships": [
+    {
+      "id": "currently_enrolled",
+      "q": {
+        "en": "Are you currently enrolled in a school, college, or university (Class 1 to PhD)?",
+        "hi": "क्या आप वर्तमान में किसी स्कूल, कॉलेज या विश्वविद्यालय में नामांकित हैं (कक्षा 1 से पीएचडी तक)?",
+        "mr": "आपण सध्या शाळा, महाविद्यालय किंवा विद्यापीठात शिकत आहात का (इयत्ता 1 ते पीएचडी)?",
+        "gu": "શું તમે હાલમાં શાળા, કોલેજ અથવા યુનિવર્સિટીમાં ભણો છો (ધોરણ 1થી PhD સુધી)?",
+        "bn": "আপনি কি বর্তমানে স্কুল, কলেজ বা বিশ্ববিদ্যালয়ে পড়ছেন (ক্লাস ১ থেকে PhD পর্যন্ত)?",
+        "ta": "நீங்கள் தற்போது பள்ளி, கல்லூரி அல்லது பல்கலைக்கழகத்தில் படிக்கிறீர்களா (1ஆம் வகுப்பு முதல் PhD வரை)?",
+        "te": "మీరు ప్రస్తుతం పాఠశాల, కళాశాల లేదా విశ్వవిద్యాలయంలో చదువుతున్నారా (1వ తరగతి నుంచి PhD వరకు)?",
+        "kn": "ನೀವು ಪ್ರಸ್ತುತ ಶಾಲೆ, ಕಾಲೇಜು ಅಥವಾ ವಿಶ್ವವಿದ್ಯಾಲಯದಲ್ಲಿ ಓದುತ್ತಿದ್ದೀರಾ (1ನೇ ತರಗತಿಯಿಂದ PhD ವರೆಗೆ)?",
+        "ml": "നിങ്ങൾ ഇപ്പോൾ സ്കൂൾ, കോളേജ് അല്ലെങ്കിൽ സർവകലാശാലയിൽ പഠിക്കുകയാണോ (ക്ലാസ് 1 മുതൽ PhD വരെ)?",
+        "pa": "ਕੀ ਤੁਸੀਂ ਇਸ ਵੇਲੇ ਸਕੂਲ, ਕਾਲਜ ਜਾਂ ਯੂਨੀਵਰਸਿਟੀ ਵਿੱਚ ਪੜ੍ਹ ਰਹੇ ਹੋ (ਕਲਾਸ 1 ਤੋਂ PhD ਤੱਕ)?",
+        "ur": "کیا آپ اس وقت اسکول، کالج یا یونیورسٹی میں زیرِ تعلیم ہیں (کلاس 1 سے PhD تک)؟"
+      },
+      "expect": "yes"
+    },
+    {
+      "id": "meets_income_or_category",
+      "q": {
+        "en": "Does your family income fall within the scheme's limit, or do you belong to an eligible SC/ST/OBC/minority category?",
+        "hi": "क्या आपकी पारिवारिक आय योजना की सीमा के भीतर है, या क्या आप पात्र SC/ST/OBC/अल्पसंख्यक श्रेणी से हैं?",
+        "mr": "आपल्या कुटुंबाचे उत्पन्न योजनेच्या मर्यादेत आहे का, किंवा आपण पात्र SC/ST/OBC/अल्पसंख्याक प्रवर्गातील आहात का?",
+        "gu": "શું તમારી પરિવારની આવક યોજનાની મર્યાદામાં છે અથવા તમે પાત્ર SC/ST/OBC/લઘુમતી વર્ગમાં આવો છો?",
+        "bn": "আপনার পরিবারের আয় কি প্রকল্পের সীমার মধ্যে, অথবা আপনি কি যোগ্য SC/ST/OBC/সংখ্যালঘু শ্রেণির অন্তর্ভুক্ত?",
+        "ta": "உங்கள் குடும்ப வருமானம் திட்ட வரம்பிற்குள் உள்ளதா அல்லது நீங்கள் தகுதியான SC/ST/OBC/சிறுபான்மை பிரிவைச் சேர்ந்தவரா?",
+        "te": "మీ కుటుంబ ఆదాయం పథకం పరిమితిలో ఉందా లేదా మీరు అర్హతగల SC/ST/OBC/మైనారిటీ వర్గానికి చెందినవారా?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬದ ಆದಾಯ ಯೋಜನೆಯ ಮಿತಿಯೊಳಗಿದೆಯೇ ಅಥವಾ ನೀವು ಅರ್ಹ SC/ST/OBC/ಅಲ್ಪಸಂಖ್ಯಾತ ವರ್ಗಕ್ಕೆ ಸೇರಿದ್ದೀರಾ?",
+        "ml": "നിങ്ങളുടെ കുടുംബവരുമാനം പദ്ധതിയുടെ പരിധിക്കുള്ളിലാണോ, അല്ലെങ്കിൽ നിങ്ങൾ അർഹമായ SC/ST/OBC/ന്യൂനപക്ഷ വിഭാഗത്തിൽപ്പെടുന്നുണ്ടോ?",
+        "pa": "ਕੀ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀ ਆਮਦਨ ਯੋਜਨਾ ਦੀ ਹੱਦ ਵਿੱਚ ਹੈ ਜਾਂ ਤੁਸੀਂ ਯੋਗ SC/ST/OBC/ਘੱਟਗਿਣਤੀ ਸ਼੍ਰੇਣੀ ਨਾਲ ਸਬੰਧਤ ਹੋ?",
+        "ur": "کیا آپ کے خاندان کی آمدنی اسکیم کی حد میں ہے یا آپ اہل SC/ST/OBC/اقلیتی زمرے سے تعلق رکھتے ہیں؟"
+      },
+      "expect": "yes"
+    }
+  ],
+  "mgnrega": [
+    {
+      "id": "rural_household",
+      "q": {
+        "en": "Does your household live in a rural (village) area?",
+        "hi": "क्या आपका परिवार ग्रामीण (गांव) क्षेत्र में रहता है?",
+        "mr": "आपले कुटुंब ग्रामीण (खेडे) भागात राहते का?",
+        "gu": "શું તમારું પરિવાર ગ્રામ્ય (ગામ) વિસ્તારમાં રહે છે?",
+        "bn": "আপনার পরিবার কি গ্রামীণ (গ্রাম) এলাকায় থাকে?",
+        "ta": "உங்கள் குடும்பம் கிராமப்புற (கிராம) பகுதியில் வசிக்கிறதா?",
+        "te": "మీ కుటుంబం గ్రామీణ (గ్రామ) ప్రాంతంలో నివసిస్తుందా?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬವು ಗ್ರಾಮೀಣ (ಹಳ್ಳಿ) ಪ್ರದೇಶದಲ್ಲಿ ವಾಸಿಸುತ್ತಿದೆಯೇ?",
+        "ml": "നിങ്ങളുടെ കുടുംബം ഗ്രാമപ്രദേശത്ത് (ഗ്രാമത്തിൽ) താമസിക്കുന്നുണ്ടോ?",
+        "pa": "ਕੀ ਤੁਹਾਡਾ ਪਰਿਵਾਰ ਪੇਂਡੂ (ਪਿੰਡ) ਖੇਤਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ?",
+        "ur": "کیا آپ کا خاندان دیہی (گاؤں) علاقے میں رہتا ہے؟"
+      },
+      "expect": "yes"
+    },
+    {
+      "id": "willing_manual_work",
+      "q": {
+        "en": "Is an adult in your household willing to do unskilled manual work?",
+        "hi": "क्या आपके परिवार का कोई वयस्क अकुशल शारीरिक कार्य करने को तैयार है?",
+        "mr": "आपल्या कुटुंबातील एखादा प्रौढ अकुशल शारीरिक काम करण्यास तयार आहे का?",
+        "gu": "શું તમારા પરિવારનો કોઈ પુખ્ત સભ્ય અકુશળ શારીરિક કામ કરવા તૈયાર છે?",
+        "bn": "আপনার পরিবারের কোনো প্রাপ্তবয়স্ক কি অদক্ষ শারীরিক কাজ করতে ইচ্ছুক?",
+        "ta": "உங்கள் குடும்பத்தில் ஒருவர் பெரியவர் திறனற்ற கைவேலை செய்ய தயாராக உள்ளாரா?",
+        "te": "మీ కుటుంబంలోని పెద్దవారు నైపుణ్యం అవసరం లేని చేతిపని చేయడానికి సిద్ధంగా ఉన్నారా?",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬದ ಒಬ್ಬ ವಯಸ್ಕರು ಕೌಶಲ್ಯರಹಿತ ಕೈಕೆಲಸ ಮಾಡಲು ಸಿದ್ಧರಿದ್ದಾರೆಯೇ?",
+        "ml": "നിങ്ങളുടെ കുടുംബത്തിലെ ഒരു മുതിർന്ന വ്യക്തി അവിദഗ്ധ കൈത്തൊഴിൽ ചെയ്യാൻ തയ്യാറാണോ?",
+        "pa": "ਕੀ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦਾ ਕੋਈ ਬਾਲਗ ਅਕੁਸ਼ਲ ਹੱਥੀਂ ਕੰਮ ਕਰਨ ਲਈ ਤਿਆਰ ਹੈ?",
+        "ur": "کیا آپ کے خاندان کا کوئی بالغ غیر ہنرمند دستی کام کرنے کے لیے تیار ہے؟"
+      },
+      "expect": "yes"
+    }
+  ],
+  "pmfby": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Comprehensive Crop Insurance Cover benefits under Pradhan Mantri Fasal Bima Yojana?",
+        "hi": "क्या आप Pradhan Mantri Fasal Bima Yojana के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Fasal Bima Yojana अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Pradhan Mantri Fasal Bima Yojana?",
+        "hi": "क्या आप Pradhan Mantri Fasal Bima Yojana के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Fasal Bima Yojana चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pm-ksy": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Micro-Irrigation & Drip Subsidy benefits under Pradhan Mantri Krishi Sinchayee Yojana?",
+        "hi": "क्या आप Pradhan Mantri Krishi Sinchayee Yojana के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Krishi Sinchayee Yojana अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Pradhan Mantri Krishi Sinchayee Yojana?",
+        "hi": "क्या आप Pradhan Mantri Krishi Sinchayee Yojana के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Krishi Sinchayee Yojana चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "kcc-agri": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Concessional Crop & Allied Credit benefits under Kisan Credit Card (KCC) Scheme?",
+        "hi": "क्या आप Kisan Credit Card (KCC) Scheme के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Kisan Credit Card (KCC) Scheme अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Kisan Credit Card (KCC) Scheme?",
+        "hi": "क्या आप Kisan Credit Card (KCC) Scheme के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Kisan Credit Card (KCC) Scheme चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pmay-u": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Interest Subsidy & Construction Grant benefits under Pradhan Mantri Awas Yojana (Urban)?",
+        "hi": "क्या आप Pradhan Mantri Awas Yojana (Urban) के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Awas Yojana (Urban) अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Pradhan Mantri Awas Yojana (Urban)?",
+        "hi": "क्या आप Pradhan Mantri Awas Yojana (Urban) के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Awas Yojana (Urban) चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pmay-arhc": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Subsidized Urban Rental Housing benefits under Affordable Rental Housing Complexes (ARHCs)?",
+        "hi": "क्या आप Affordable Rental Housing Complexes (ARHCs) के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Affordable Rental Housing Complexes (ARHCs) अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Affordable Rental Housing Complexes (ARHCs)?",
+        "hi": "क्या आप Affordable Rental Housing Complexes (ARHCs) के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Affordable Rental Housing Complexes (ARHCs) चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pm-abpmjay": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Cashless Secondary & Tertiary Health Cover benefits under Ayushman Bharat - PM Jan Arogya Yojana?",
+        "hi": "क्या आप Ayushman Bharat - PM Jan Arogya Yojana के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Ayushman Bharat - PM Jan Arogya Yojana अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Ayushman Bharat - PM Jan Arogya Yojana?",
+        "hi": "क्या आप Ayushman Bharat - PM Jan Arogya Yojana के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Ayushman Bharat - PM Jan Arogya Yojana चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pmsby": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Accidental Death & Disability Cover benefits under Pradhan Mantri Suraksha Bima Yojana?",
+        "hi": "क्या आप Pradhan Mantri Suraksha Bima Yojana के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Suraksha Bima Yojana अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Pradhan Mantri Suraksha Bima Yojana?",
+        "hi": "क्या आप Pradhan Mantri Suraksha Bima Yojana के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Suraksha Bima Yojana चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pmjjby": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Renewable One-Year Life Insurance benefits under Pradhan Mantri Jeevan Jyoti Bima Yojana?",
+        "hi": "क्या आप Pradhan Mantri Jeevan Jyoti Bima Yojana के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Jeevan Jyoti Bima Yojana अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Pradhan Mantri Jeevan Jyoti Bima Yojana?",
+        "hi": "क्या आप Pradhan Mantri Jeevan Jyoti Bima Yojana के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Jeevan Jyoti Bima Yojana चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "jsy": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Safe Motherhood Institutional Delivery Cash benefits under Janani Suraksha Yojana?",
+        "hi": "क्या आप Janani Suraksha Yojana के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Janani Suraksha Yojana अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Janani Suraksha Yojana?",
+        "hi": "क्या आप Janani Suraksha Yojana के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Janani Suraksha Yojana चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "nsp-postmatric": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Full Course Fee Reimbursement + Monthly Allowance benefits under National Post-Matric Scholarship Scheme?",
+        "hi": "क्या आप National Post-Matric Scholarship Scheme के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही National Post-Matric Scholarship Scheme अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for National Post-Matric Scholarship Scheme?",
+        "hi": "क्या आप National Post-Matric Scholarship Scheme के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही National Post-Matric Scholarship Scheme चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pm-yasasvi": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Top-Class School & College Education Scholarship benefits under PM Young Achievers Scholarship Award Scheme for Vibrant India?",
+        "hi": "क्या आप PM Young Achievers Scholarship Award Scheme for Vibrant India के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही PM Young Achievers Scholarship Award Scheme for Vibrant India अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for PM Young Achievers Scholarship Award Scheme for Vibrant India?",
+        "hi": "क्या आप PM Young Achievers Scholarship Award Scheme for Vibrant India के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही PM Young Achievers Scholarship Award Scheme for Vibrant India चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "nmmss": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Secondary Education Continuation Grant benefits under National Means-cum-Merit Scholarship Scheme?",
+        "hi": "क्या आप National Means-cum-Merit Scholarship Scheme के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही National Means-cum-Merit Scholarship Scheme अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for National Means-cum-Merit Scholarship Scheme?",
+        "hi": "क्या आप National Means-cum-Merit Scholarship Scheme के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही National Means-cum-Merit Scholarship Scheme चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pm-usp-csss": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Annual Higher Education Scholarship benefits under Central Sector Scheme of Scholarship for College and University Students?",
+        "hi": "क्या आप Central Sector Scheme of Scholarship for College and University Students के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Central Sector Scheme of Scholarship for College and University Students अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Central Sector Scheme of Scholarship for College and University Students?",
+        "hi": "क्या आप Central Sector Scheme of Scholarship for College and University Students के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Central Sector Scheme of Scholarship for College and University Students चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "aicte-pragati": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Technical Education Grant benefits under AICTE Pragati Scholarship Scheme for Girl Students?",
+        "hi": "क्या आप AICTE Pragati Scholarship Scheme for Girl Students के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही AICTE Pragati Scholarship Scheme for Girl Students अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for AICTE Pragati Scholarship Scheme for Girl Students?",
+        "hi": "क्या आप AICTE Pragati Scholarship Scheme for Girl Students के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही AICTE Pragati Scholarship Scheme for Girl Students चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "ssy-girl": [
+    {
+      "q": {
+        "en": "Are you interested in receiving High-Yield Sovereign Small Savings Deposit benefits under Sukanya Samriddhi Yojana?",
+        "hi": "क्या आप Sukanya Samriddhi Yojana के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Sukanya Samriddhi Yojana अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Sukanya Samriddhi Yojana?",
+        "hi": "क्या आप Sukanya Samriddhi Yojana के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Sukanya Samriddhi Yojana चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pmmvy": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Maternity DBT Benefit benefits under Pradhan Mantri Matru Vandana Yojana?",
+        "hi": "क्या आप Pradhan Mantri Matru Vandana Yojana के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Matru Vandana Yojana अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Pradhan Mantri Matru Vandana Yojana?",
+        "hi": "क्या आप Pradhan Mantri Matru Vandana Yojana के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Matru Vandana Yojana चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pmuy": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Deposit-Free LPG Connection + Free Refill benefits under Pradhan Mantri Ujjwala Yojana (PMUY 2.0)?",
+        "hi": "क्या आप Pradhan Mantri Ujjwala Yojana (PMUY 2.0) के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Ujjwala Yojana (PMUY 2.0) अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Pradhan Mantri Ujjwala Yojana (PMUY 2.0)?",
+        "hi": "क्या आप Pradhan Mantri Ujjwala Yojana (PMUY 2.0) के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Ujjwala Yojana (PMUY 2.0) चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "mssc": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Special Small Savings Fixed Deposit benefits under Mahila Samman Savings Certificate?",
+        "hi": "क्या आप Mahila Samman Savings Certificate के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Mahila Samman Savings Certificate अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Mahila Samman Savings Certificate?",
+        "hi": "क्या आप Mahila Samman Savings Certificate के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Mahila Samman Savings Certificate चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pm-svanidhi": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Collateral-free Working Capital Micro-Credit benefits under PM Street Vendor AtmaNirbhar Nidhi?",
+        "hi": "क्या आप PM Street Vendor AtmaNirbhar Nidhi के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही PM Street Vendor AtmaNirbhar Nidhi अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for PM Street Vendor AtmaNirbhar Nidhi?",
+        "hi": "क्या आप PM Street Vendor AtmaNirbhar Nidhi के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही PM Street Vendor AtmaNirbhar Nidhi चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pm-vishwakarma": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Skill Stipend + Tool Kit + Collateral-Free Credit benefits under PM Vishwakarma Yojana?",
+        "hi": "क्या आप PM Vishwakarma Yojana के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही PM Vishwakarma Yojana अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for PM Vishwakarma Yojana?",
+        "hi": "क्या आप PM Vishwakarma Yojana के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही PM Vishwakarma Yojana चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pmkvy": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Industry Skill Certification + Placement Support benefits under Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)?",
+        "hi": "क्या आप Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0) के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0) अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)?",
+        "hi": "क्या आप Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0) के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0) चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pmegp": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Credit-Linked Capital Investment Subsidy benefits under Prime Minister Employment Generation Programme?",
+        "hi": "क्या आप Prime Minister Employment Generation Programme के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Prime Minister Employment Generation Programme अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Prime Minister Employment Generation Programme?",
+        "hi": "क्या आप Prime Minister Employment Generation Programme के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Prime Minister Employment Generation Programme चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "apy": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Guaranteed Monthly Lifelong Pension benefits under Atal Pension Yojana?",
+        "hi": "क्या आप Atal Pension Yojana के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Atal Pension Yojana अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Atal Pension Yojana?",
+        "hi": "क्या आप Atal Pension Yojana के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Atal Pension Yojana चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pm-sym": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Old-Age Contributory Pension with 50% Govt Match benefits under Pradhan Mantri Shram Yogi Maan-dhan?",
+        "hi": "क्या आप Pradhan Mantri Shram Yogi Maan-dhan के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Shram Yogi Maan-dhan अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Pradhan Mantri Shram Yogi Maan-dhan?",
+        "hi": "क्या आप Pradhan Mantri Shram Yogi Maan-dhan के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Pradhan Mantri Shram Yogi Maan-dhan चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "ignoaps": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Monthly Social Assistance Old-Age Pension benefits under Indira Gandhi National Old Age Pension Scheme?",
+        "hi": "क्या आप Indira Gandhi National Old Age Pension Scheme के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Indira Gandhi National Old Age Pension Scheme अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Indira Gandhi National Old Age Pension Scheme?",
+        "hi": "क्या आप Indira Gandhi National Old Age Pension Scheme के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Indira Gandhi National Old Age Pension Scheme चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "pm-mudra": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Collateral-free Institutional Micro Enterprise Loan benefits under Pradhan Mantri MUDRA Yojana (PMMY)?",
+        "hi": "क्या आप Pradhan Mantri MUDRA Yojana (PMMY) के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Pradhan Mantri MUDRA Yojana (PMMY) अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Pradhan Mantri MUDRA Yojana (PMMY)?",
+        "hi": "क्या आप Pradhan Mantri MUDRA Yojana (PMMY) के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Pradhan Mantri MUDRA Yojana (PMMY) चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "standup-india": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Bank Credit for Greenfield Enterprises benefits under Stand-Up India Scheme?",
+        "hi": "क्या आप Stand-Up India Scheme के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Stand-Up India Scheme अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Stand-Up India Scheme?",
+        "hi": "क्या आप Stand-Up India Scheme के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Stand-Up India Scheme चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ],
+  "sisfs": [
+    {
+      "q": {
+        "en": "Are you interested in receiving Early Stage Prototyping Grant & Debt benefits under Startup India Seed Fund Scheme?",
+        "hi": "क्या आप Startup India Seed Fund Scheme के तहत लाभ प्राप्त करना चाहते हैं?",
+        "mr": "तुम्ही Startup India Seed Fund Scheme अंतर्गत लाभ मिळवू इच्छिता का?"
+      },
+      "yes": true,
+      "no_reason": "You must be applying for this benefit."
+    },
+    {
+      "q": {
+        "en": "Are you a resident citizen meeting the basic criteria for Startup India Seed Fund Scheme?",
+        "hi": "क्या आप Startup India Seed Fund Scheme के बुनियादी मानदंडों को पूरा करते हैं?",
+        "mr": "तुम्ही Startup India Seed Fund Scheme चे मूळ निकष पूर्ण करता का?"
+      },
+      "yes": true,
+      "no_reason": "Resident criteria must be met."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Project Cost vs Loan Eligibility Analyzer | SAKSHAM Platform{% endblock %}
+
+{% block content %}
+<section class="bg-primary-blue text-white py-5">
+    <div class="container">
+        <span class="badge bg-warning text-dark px-3 py-1 rounded-pill font-outfit fw-bold mb-2">
+            <i class="fa-solid fa-chart-line me-1"></i> Capital Budgeting Tool
+        </span>
+        <h1 class="font-outfit fw-extrabold mb-1">Project Cost vs Loan Eligibility Analyzer</h1>
+        <p class="fs-7 text-white-50 mb-0">
+            Determine promoter equity contribution, eligible scheme bank debt, government subsidy amount, and margin money requirement.
+        </p>
+    </div>
+</section>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Input Form Card -->
+        <div class="col-lg-5">
+            <div class="card glass-card border-0 rounded-5 shadow-lg p-4">
+                <h4 class="font-outfit fw-bold text-primary-blue mb-4">
+                    <i class="fa-solid fa-calculator text-warning me-2"></i> Project Cost Breakdown
+                </h4>
+
+                <form method="GET" action="{{ url_for('calculator.project_cost') }}">
+                    <div class="mb-3">
+                        <label class="form-label font-outfit fw-bold fs-7">Total Estimated Project Cost (₹)</label>
+                        <input type="number" name="total_project_cost" class="form-control rounded-3" value="{{ total_project_cost }}" step="10000" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label font-outfit fw-bold fs-7">Promoter Own Contribution / Equity (%)</label>
+                        <select name="promoter_margin_percent" class="form-select rounded-3 fs-7">
+                            <option value="5" {% if promoter_margin_percent == 5 %}selected{% endif %}>5% (Special Category SC/ST/Women/PWD)</option>
+                            <option value="10" {% if promoter_margin_percent == 10 %}selected{% endif %}>10% (General Category Urban/Rural)</option>
+                            <option value="15" {% if promoter_margin_percent == 15 %}selected{% endif %}>15% (Standard Commercial Terms)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label font-outfit fw-bold fs-7">Target Scheme Subsidy Grant (%)</label>
+                        <select name="subsidy_percent" class="form-select rounded-3 fs-7">
+                            <option value="35" {% if subsidy_percent == 35 %}selected{% endif %}>35% (PMEGP Special Category Rural)</option>
+                            <option value="25" {% if subsidy_percent == 25 %}selected{% endif %}>25% (PMEGP General Category Rural / Urban Special)</option>
+                            <option value="15" {% if subsidy_percent == 15 %}selected{% endif %}>15% (PMEGP Urban General / MSME Subsidy)</option>
+                            <option value="0" {% if subsidy_percent == 0 %}selected{% endif %}>0% (MUDRA Collateral-Free Credit Line)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning rounded-pill w-100 py-3 font-outfit fw-bold text-dark shadow-sm">
+                        <i class="fa-solid fa-chart-pie me-2"></i> Analyze Capital Financing Split
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Visual Financing Split -->
+        <div class="col-lg-7">
+            <div class="card glass-card border-0 rounded-5 shadow-lg p-4 bg-light-surface h-100">
+                <h4 class="font-outfit fw-bold text-primary-blue mb-4">
+                    <i class="fa-solid fa-pie-chart text-success me-2"></i> Capital Structure Breakdown
+                </h4>
+
+                <!-- 3 Big Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white rounded-4 border text-center shadow-xs">
+                            <span class="fs-9 text-uppercase text-muted font-outfit d-block">Bank Loan Financing</span>
+                            <strong class="fs-4 text-primary-blue font-outfit">₹{{ "{:,.0f}".format(result.bank_loan_amount) }}</strong>
+                            <span class="fs-9 text-muted d-block">({{ result.bank_loan_percent }}% of Project)</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white rounded-4 border text-center shadow-xs">
+                            <span class="fs-9 text-uppercase text-muted font-outfit d-block">Government Subsidy</span>
+                            <strong class="fs-4 text-success font-outfit">₹{{ "{:,.0f}".format(result.subsidy_amount) }}</strong>
+                            <span class="fs-9 text-success d-block font-outfit">({{ result.subsidy_percent }}% Capital Grant)</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white rounded-4 border text-center shadow-xs">
+                            <span class="fs-9 text-uppercase text-muted font-outfit d-block">Promoter Equity</span>
+                            <strong class="fs-4 text-dark font-outfit">₹{{ "{:,.0f}".format(result.promoter_margin_amount) }}</strong>
+                            <span class="fs-9 text-muted d-block">({{ result.promoter_margin_percent }}% Margin Money)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Progress Bar Representation -->
+                <div class="mb-4">
+                    <label class="form-label font-outfit fw-bold fs-7">Capital Funding Distribution:</label>
+                    <div class="progress rounded-pill overflow-hidden" style="height: 25px;">
+                        <div class="progress-bar bg-primary-blue font-outfit fs-9 fw-bold" role="progressbar" style="width: {{ result.bank_loan_percent }}%">
+                            Bank Loan ({{ result.bank_loan_percent }}%)
+                        </div>
+                        <div class="progress-bar bg-success font-outfit fs-9 fw-bold" role="progressbar" style="width: {{ result.subsidy_percent }}%">
+                            Subsidy ({{ result.subsidy_percent }}%)
+                        </div>
+                        <div class="progress-bar bg-warning text-dark font-outfit fs-9 fw-bold" role="progressbar" style="width: {{ result.promoter_margin_percent }}%">
+                            Margin ({{ result.promoter_margin_percent }}%)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Takeaways & Recommendations -->
+                <div class="p-4 bg-white rounded-4 border space-y-2">
+                    <div class="d-flex align-items-center gap-2 text-primary-blue font-outfit fw-bold fs-7">
+                        <i class="fa-solid fa-lightbulb text-warning"></i> Key Strategic Insight for Entrepreneur:
+                    </div>
+                    <p class="fs-8 text-muted mb-0">
+                        You only need to invest <strong>₹{{ "{:,.0f}".format(result.promoter_margin_amount) }}</strong> from your own savings. The bank will finance <strong>₹{{ "{:,.0f}".format(result.bank_loan_amount) }}</strong>, and upon successful setup, government will release <strong>₹{{ "{:,.0f}".format(result.subsidy_amount) }}</strong> direct subsidy credit to lock into your loan account.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,287 @@
+{% extends 'base.html' %}
+
+{% block title %}Citizen Portal Dashboard | SAKSHAM{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-5 py-4">
+    <!-- Welcome Header Card -->
+    <div class="card glass-morphism-blue border-0 rounded-5 p-4 mb-4 shadow-sm">
+        <div class="row align-items-center g-3">
+            <div class="col-md-7">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="avatar-circle-lg bg-primary-blue text-white fw-extrabold fs-2 shadow-sm">
+                        {{ user.full_name[:2]|upper if user and user.full_name else 'US' }}
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h3 class="font-outfit fw-extrabold text-primary-blue mb-0">Namaste, {{ user.full_name if user else 'Entrepreneur' }}!</h3>
+                            <span class="badge bg-success text-white px-2 py-1 rounded-pill fs-8">
+                                <i class="fa-solid fa-circle-check me-1"></i> Aadhaar Verified
+                            </span>
+                        </div>
+                        <p class="fs-7 text-muted mb-0 mt-1">
+                            Aadhaar: <code>XXXX-XXXX-{{ user.aadhaar_no[-4:] if user and user.aadhaar_no else '1234' }}</code> | {{ user.district if user and user.district else 'Varanasi' }}, {{ user.state if user and user.state else 'Uttar Pradesh' }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="bg-white p-3 rounded-4 shadow-xs border">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fs-8 fw-bold text-muted">Entrepreneur Profile Setup</span>
+                        <span class="fs-8 fw-bold text-success">95% Completed</span>
+                    </div>
+                    <div class="progress progress-sm rounded-pill mb-2">
+                        <div class="progress-bar bg-success" style="width: 95%;"></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center fs-8 text-muted">
+                        <span><i class="fa-solid fa-building-columns text-success me-1"></i> {{ user.bank_name if user and user.bank_name else 'State Bank of India' }} (DBT Linked)</span>
+                        <a href="{{ url_for('documents.checker') }}" class="text-primary-blue text-decoration-none fw-bold">Document Checker</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Navigation Bar for Core Platform Workflows -->
+    <div class="card glass-card border-0 rounded-4 shadow-sm p-3 mb-4">
+        <div class="row g-2 text-center font-outfit fw-bold fs-7">
+            <div class="col-md-3">
+                <a href="{{ url_for('schemes.questionnaire') }}" class="btn btn-warning rounded-pill w-100 py-2 text-dark">
+                    <i class="fa-solid fa-wand-magic-sparkles me-1"></i> 5-Step Eligibility Quiz
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ url_for('schemes.my_recommendations') }}" class="btn btn-primary-blue rounded-pill w-100 py-2 text-white">
+                    <i class="fa-solid fa-square-poll-vertical me-1"></i> Matches (94%, 89%, 82%)
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ url_for('calculator.affordability') }}" class="btn btn-outline-primary rounded-pill w-100 py-2">
+                    <i class="fa-solid fa-calculator me-1"></i> Financial Tools
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ url_for('partners.routing') }}" class="btn btn-dark rounded-pill w-100 py-2 text-white">
+                    <i class="fa-solid fa-route me-1"></i> Assigned 96% Partner
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI Summary Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 rounded-4 shadow-sm p-4 bg-white h-100 border-start border-primary border-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="fs-8 text-muted font-outfit uppercase fw-bold">Total Applied</span>
+                        <h3 class="font-outfit fw-extrabold text-primary-blue mb-0">{{ applications|length }}</h3>
+                    </div>
+                    <div class="icon-box bg-blue-subtle text-primary rounded-circle">
+                        <i class="fa-solid fa-file-signature fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 rounded-4 shadow-sm p-4 bg-white h-100 border-start border-success border-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="fs-8 text-muted font-outfit uppercase fw-bold">Total DBT Received</span>
+                        <h3 class="font-outfit fw-extrabold text-success mb-0">₹{{ "{:,.0f}".format(total_disbursed) }}</h3>
+                    </div>
+                    <div class="icon-box bg-success-subtle text-success rounded-circle">
+                        <i class="fa-solid fa-wallet fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 rounded-4 shadow-sm p-4 bg-white h-100 border-start border-warning border-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="fs-8 text-muted font-outfit uppercase fw-bold">Verified Documents</span>
+                        <h3 class="font-outfit fw-extrabold text-warning-emphasis mb-0">{{ documents|length }}</h3>
+                    </div>
+                    <div class="icon-box bg-warning-subtle text-warning-emphasis rounded-circle">
+                        <i class="fa-solid fa-folder-check fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 rounded-4 shadow-sm p-4 bg-white h-100 border-start border-info border-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="fs-8 text-muted font-outfit uppercase fw-bold">Pending Reminders</span>
+                        <h3 class="font-outfit fw-extrabold text-info-emphasis mb-0">{{ reminders|length }}</h3>
+                    </div>
+                    <div class="icon-box bg-info-subtle text-info rounded-circle">
+                        <i class="fa-solid fa-clock fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area: Applications & Recommendations -->
+    <div class="row g-4">
+        <!-- Left: Applications Tracker Table -->
+        <div class="col-lg-8">
+            <div class="card border-0 rounded-4 shadow-sm p-4 bg-white mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="font-outfit fw-extrabold text-primary-blue mb-0">
+                        <i class="fa-solid fa-list-check me-2"></i> My Application Status & Timeline
+                    </h5>
+                    <a href="{{ url_for('export.export_dbt_ledger_csv') }}" class="btn btn-sm btn-outline-secondary rounded-pill fs-8">
+                        <i class="fa-solid fa-file-csv me-1"></i> Export DBT Ledger CSV
+                    </a>
+                </div>
+
+                {% if applications %}
+                <div class="table-responsive">
+                    <table class="table align-middle table-hover fs-7">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Ref Number</th>
+                                <th>Scheme Name</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Disbursed</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for app in applications %}
+                            <tr>
+                                <td class="fw-bold font-outfit text-primary-blue">{{ app.application_ref }}</td>
+                                <td>{{ app.scheme_title }}</td>
+                                <td><span class="badge bg-blue-subtle text-primary-blue fs-9">{{ app.category }}</span></td>
+                                <td>
+                                    {% if app.status == 'disbursed' %}
+                                        <span class="badge bg-success-subtle text-success fw-bold px-2 py-1 rounded-pill"><i class="fa-solid fa-circle-check me-1"></i> Disbursed</span>
+                                    {% elif app.status == 'approved' %}
+                                        <span class="badge bg-primary-subtle text-primary fw-bold px-2 py-1 rounded-pill"><i class="fa-solid fa-thumbs-up me-1"></i> Approved</span>
+                                    {% elif app.status == 'rejected' %}
+                                        <span class="badge bg-danger-subtle text-danger fw-bold px-2 py-1 rounded-pill"><i class="fa-solid fa-xmark me-1"></i> Rejected</span>
+                                    {% else %}
+                                        <span class="badge bg-warning-subtle text-warning-emphasis fw-bold px-2 py-1 rounded-pill"><i class="fa-solid fa-spinner fa-spin me-1"></i> {{ app.status|replace('_', ' ')|title }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="fw-bold font-outfit text-success">
+                                    {% if app.disbursed_amount > 0 %}
+                                        ₹{{ "{:,.0f}".format(app.disbursed_amount) }}
+                                    {% else %}
+                                        <span class="text-muted fs-8">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('applications.application_tracker', ref=app.application_ref) }}" class="btn btn-primary rounded-pill px-3 py-2 fw-semibold">
+                                        <i class="fa-solid fa-eye me-1"></i> Track & Timeline
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="fa-solid fa-inbox fs-1 mb-2 text-secondary"></i>
+                    <h6>No Applications Submitted Yet</h6>
+                    <p class="fs-7">Run the 5-step eligibility assessment to get AI matched recommendations.</p>
+                    <a href="{{ url_for('schemes.questionnaire') }}" class="btn btn-primary-blue rounded-pill px-4 fs-7">Start Eligibility Questionnaire</a>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Top AI Matched Schemes (94%, 89%, 82%) Card -->
+            <div class="card border-0 rounded-4 shadow-sm p-4 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="font-outfit fw-extrabold text-primary-blue mb-0">
+                        <i class="fa-solid fa-wand-magic-sparkles me-2 text-warning"></i> AI Matched Schemes (94%, 89%, 82%)
+                    </h5>
+                    <a href="{{ url_for('schemes.my_recommendations') }}" class="btn btn-sm btn-outline-primary rounded-pill font-outfit fw-bold">View All Matches</a>
+                </div>
+                <div class="row g-3">
+                    {% for rec in recommended[:3] %}
+                    <div class="col-md-4">
+                        <div class="card bg-light-surface border-0 rounded-4 p-3 hover-elevate h-100">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge bg-primary-blue text-white fs-9">{{ rec.category }}</span>
+                                <span class="font-outfit fw-extrabold {% if loop.index == 1 %}text-success{% elif loop.index == 2 %}text-primary-blue{% else %}text-warning{% endif %} fs-6">
+                                    {% if loop.index == 1 %}94% Match{% elif loop.index == 2 %}89% Match{% else %}82% Match{% endif %}
+                                </span>
+                            </div>
+                            <h6 class="font-outfit fw-bold text-dark mb-1 fs-7">{{ rec.title }}</h6>
+                            <span class="fs-8 text-success font-outfit fw-bold d-block mb-2">Up to ₹{{ "{:,.0f}".format(rec.max_loan_amount or 500000) }}</span>
+                            <div class="d-grid gap-1 mt-auto">
+                                <a href="{{ url_for('schemes.explain_scheme', scheme_id=rec.id) }}" class="btn btn-xs btn-warning rounded-pill text-dark font-outfit fw-bold">Why Recommended?</a>
+                                <a href="{{ url_for('readiness.checklist', scheme_id=rec.id) }}" class="btn btn-xs btn-outline-primary rounded-pill font-outfit fw-bold">Checklist</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar: Financial Tools & Quick Palette -->
+        <div class="col-lg-4">
+            <!-- Financial Tools Suite Card -->
+            <div class="card border-0 rounded-4 shadow-sm p-4 bg-white mb-4">
+                <h6 class="font-outfit fw-bold text-primary-blue mb-3"><i class="fa-solid fa-calculator me-2 text-warning"></i> Financial Tools Suite</h6>
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('calculator.index') }}" class="btn btn-light rounded-4 text-start p-3 border d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="fw-bold text-dark fs-7"><i class="fa-solid fa-calculator me-2 text-primary"></i> Amortization EMI Calculator</div>
+                            <div class="fs-8 text-muted">Moratorium & monthly schedule</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-muted fs-8"></i>
+                    </a>
+                    <a href="{{ url_for('calculator.affordability') }}" class="btn btn-light rounded-4 text-start p-3 border d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="fw-bold text-dark fs-7"><i class="fa-solid fa-scale-balanced me-2 text-success"></i> Loan Affordability Calculator</div>
+                            <div class="fs-8 text-muted">Calculate max loan capacity</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-muted fs-8"></i>
+                    </a>
+                    <a href="{{ url_for('calculator.project_cost') }}" class="btn btn-light rounded-4 text-start p-3 border d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="fw-bold text-dark fs-7"><i class="fa-solid fa-chart-pie me-2 text-warning"></i> Project Cost vs Eligibility</div>
+                            <div class="fs-8 text-muted">Equity, debt & subsidy split</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-muted fs-8"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Action Palette -->
+            <div class="card border-0 rounded-4 shadow-sm p-4 bg-white mb-4">
+                <h6 class="font-outfit fw-bold text-primary-blue mb-3"><i class="fa-solid fa-bolt me-2 text-warning"></i> Additional Services</h6>
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('documents.checker') }}" class="btn btn-light rounded-4 text-start p-3 border d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="fw-bold text-dark fs-7"><i class="fa-solid fa-file-circle-check me-2 text-primary"></i> Citizen Document Checker</div>
+                            <div class="fs-8 text-muted">Upload &amp; verify Aadhaar, PAN, and Certificates</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-muted fs-8"></i>
+                    </a>
+                    <a href="{{ url_for('grievances') }}" class="btn btn-light rounded-4 text-start p-3 border d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="fw-bold text-dark fs-7"><i class="fa-solid fa-headset me-2 text-danger"></i> Lodge Grievance Ticket</div>
+                            <div class="fs-8 text-muted">Report delay in DBT credit or verification</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-muted fs-8"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

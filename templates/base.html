@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SAMVIT - Explainable and Multilingual AI Framework for Welfare Benefit Discovery, Document Inconsistency Detection and Inclusive Public-Service Access.">
+    <title>{% block title %}SAMVIT | Citizen Welfare Benefit Discovery & Verification Framework{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Design System Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    {% block head %}{% endblock %}
+    {% block extra_css %}{% endblock %}
+
+ <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>   
+</head>
+<body class="bg-light-surface text-dark-primary">
+
+    <!-- Tricolor Top Accent Line -->
+    <div class="top-tricolor-bar"></div>
+
+    <!-- Top Utility & Accessibility Bar -->
+    <div class="top-utility-bar bg-dark-secondary text-white py-1 fs-7">
+        <div class="container-fluid px-lg-5 d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-3">
+                <span><i class="fa-solid fa-flag-india me-1 text-accent"></i> SAMVIT - National Citizen Welfare Benefit Discovery & Verification Framework</span>
+                <span class="d-none d-md-inline">|</span>
+                <span class="d-none d-md-inline"><i class="fa-solid fa-headset me-1 text-accent"></i> Helpline: 1800-11-SAMVIT (726848)</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Language Selector -->
+                <div class="dropdown">
+                    <button class="btn btn-outline-light py-0 px-2 fs-8 dropdown-toggle border-0" type="button" id="langSelectBtn" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-globe me-1 text-accent"></i> <span id="currentLangLabel">English</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm fs-8" style="max-height: 380px; overflow-y: auto;">
+                        <li><a class="dropdown-item fw-bold" href="javascript:void(0)" onclick="switchLang('en', 'English')">English</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('hi', 'हिंदी (Hindi)')">हिंदी (Hindi)</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('mr', 'मराठी (Marathi)')">मराठी (Marathi)</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('gu', 'ગુજરાતી (Gujarati)')">ગુજરાતી (Gujarati)</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('bn', 'বাংলা (Bengali)')">বাংলা (Bengali)</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('ta', 'தமிழ் (Tamil)')">தமிழ் (Tamil)</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('te', 'తెలుగు (Telugu)')">తెలుగు (Telugu)</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('kn', 'ಕನ್ನಡ (Kannada)')">ಕನ್ನಡ (Kannada)</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('ml', 'മലയാളം (Malayalam)')">മലയാളം (Malayalam)</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('pa', 'ਪੰਜਾਬੀ (Punjabi)')">ਪੰਜਾਬੀ (Punjabi)</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('or', 'ଓଡ଼ିଆ (Odia)')">ଓଡ଼ିଆ (Odia)</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('as', 'অসমীয়া (Assamese)')">অসমীয়া (Assamese)</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchLang('ur', 'اردو (Urdu)')">اردو (Urdu)</a></li>
+                    </ul>
+                </div>
+                <!-- Accessibility Font Size Adjuster -->
+                <div class="btn-group btn-group-sm text-bg-dark" role="group" aria-label="Font Sizing">
+                    <button type="button" class="btn btn-outline-light py-0 px-2 fs-8" onclick="changeFontSize(-1)" title="Decrease Font">A-</button>
+                    <button type="button" class="btn btn-outline-light py-0 px-2 fs-8" onclick="resetFontSize()" title="Reset Font">A</button>
+                    <button type="button" class="btn btn-outline-light py-0 px-2 fs-8" onclick="changeFontSize(1)" title="Increase Font">A+</button>
+                </div>
+                <!-- Dark / Light Mode Toggle -->
+                <button class="btn btn-outline-light py-0 px-2 fs-8 border-0" id="themeToggleBtn" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon me-1 text-accent" id="themeToggleIcon"></i> <span class="d-none d-sm-inline" id="themeToggleLabel">Dark Mode</span>
+                </button>
+                <span class="badge bg-secondary text-white fw-normal">Public Portal</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar (~110px sticky height) -->
+    <nav class="navbar navbar-expand-xl navbar-light bg-white sticky-top shadow-subtle border-bottom navbar-custom">
+        <div class="container-fluid px-lg-5">
+            <!-- Brand Logo & Emblem -->
+            <a class="navbar-brand d-flex align-items-center gap-3 me-4" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="SAMVIT Logo" class="navbar-logo">
+                <div class="d-flex flex-column">
+                    <span class="font-outfit fw-extrabold fs-3 text-primary-blue lh-1 tracking-tight"><b>SAMVIT</b></span>
+                    <span class="fs-8 text-secondary text-uppercase fw-semibold tracking-wider text-muted mt-1"><b>Citizen Welfare Discovery & Verification Framework</b></span>
+                </div>
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#samvitNavMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse {% if current_user %}nav-logged-in{% endif %}" id="samvitNavMenu">
+                <!-- Search Bar -->
+                <form class="d-flex mx-auto my-2 my-xl-0 search-form-header position-relative" style="max-width: 320px; width: 100%;" onsubmit="handleHeaderSearch(event)">
+                    <input class="form-control form-control-rounded pe-5 bg-light-surface border-light-subtle fs-7" type="search" id="headerSearchInput" placeholder="Search PM-KISAN, Ayushman, PMAY..." autocomplete="off">
+                    <button class="btn btn-link position-absolute end-0 top-0 text-primary-blue pe-3 h-100" type="submit">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <!-- Quick Autocomplete Dropdown -->
+                    <div id="searchAutocompleteList" class="dropdown-menu w-100 shadow-lg border-0 mt-1" style="display:none; max-height: 320px; overflow-y: auto;"></div>
+                </form>
+
+                <ul class="navbar-nav ms-auto align-items-xl-center gap-1 font-outfit">
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a class="nav-link nav-icon-link" href="{{ url_for('index') }}">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+
+                    <!-- Discover Schemes -->
+                    <li class="nav-item">
+                        <a class="nav-link nav-icon-link" href="{{ url_for('schemes.list_schemes') }}">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            <span>Discover Schemes</span>
+                        </a>
+                    </li>
+
+                    <!-- Eligibility Smart Match -->
+                    <li class="nav-item">
+                        <a class="nav-link nav-icon-link text-primary fw-bold" href="{{ url_for('schemes.smart_match') }}">
+                            <i class="fa-solid fa-list-check text-warning"></i>
+                            <span>Eligibility</span>
+                        </a>
+                    </li>
+
+                    <!-- Document Verification / OCR Checker -->
+                    <li class="nav-item">
+                        <a class="nav-link nav-icon-link text-success-emphasis fw-bold" href="{{ url_for('documents.checker') }}">
+                            <i class="fa-solid fa-file-circle-check text-success"></i>
+                            <span>Document Checker</span>
+                        </a>
+                    </li>
+
+                    <!-- Help Desk Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle nav-icon-link" href="{{ url_for('helpdesk.helpdesk') }}" id="helpdeskDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-headset text-info"></i>
+                            <span>Help Desk <i class="fa-solid fa-chevron-down fs-9 ms-1 opacity-75"></i></span>
+                        </a>
+                        <ul class="dropdown-menu shadow-md fs-7 border-0 rounded-4">
+                            <li><a class="dropdown-item py-2" href="{{ url_for('helpdesk.helpdesk') }}#how-it-works"><i class="fa-solid fa-circle-info me-2 text-primary"></i> How SAMVIT Works</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ url_for('helpdesk.helpdesk') }}#why-samvit"><i class="fa-solid fa-award me-2 text-success"></i> Why Choose SAMVIT</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ url_for('helpdesk.helpdesk') }}#faq"><i class="fa-solid fa-circle-question me-2 text-danger"></i> Frequently Asked Questions</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Compare Schemes -->
+                    <li class="nav-item">
+                        <a class="nav-link nav-icon-link" href="{{ url_for('schemes.compare_schemes') }}">
+                            <i class="fa-solid fa-code-compare text-primary"></i>
+                            <span>Compare</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Disclaimer Alert Bar -->
+    <div class="bg-warning-subtle text-dark border-bottom py-1 fs-8 text-center">
+        <div class="container">
+            <i class="fa-solid fa-triangle-exclamation text-warning me-1"></i>
+            <strong>Disclaimer:</strong> SAMVIT provides explainable AI recommendations and document verification based on official guidelines. Final benefit sanction is administered by the respective Government Ministry or DBT portal.
+        </div>
+    </div>
+
+    <!-- Flash Messages Container -->
+    <div class="container-fluid px-lg-5 mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm border-0 rounded-4 d-flex align-items-center gap-3" role="alert">
+                        <i class="fa-solid {% if category == 'success' %}fa-circle-check text-success{% elif category == 'danger' %}fa-circle-xmark text-danger{% else %}fa-circle-info text-primary{% endif %} fs-4"></i>
+                        <div>{{ message }}</div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content Body -->
+    <main class="min-vh-80">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Rule-Based & Multilingual Floating AI Assistant Widget -->
+    <div class="chatbot-wrapper">
+        <!-- Chat Window Modal -->
+        <div id="chatbotModal" class="card shadow-lg border-0 rounded-4 overflow-hidden mb-3 fade-in position-relative" style="display:none; flex-direction:column;">
+            
+            <!-- Inline Session End Confirmation Overlay (myScheme Style) -->
+            <div id="chatResetConfirmOverlay" class="position-absolute top-0 start-0 w-100 h-100 bg-white bg-opacity-95 d-flex flex-column align-items-center justify-content-center p-4 z-3 text-center" style="display:none !important; backdrop-filter: blur(4px);">
+                <div class="rounded-circle bg-warning-subtle text-warning p-3 mb-3 d-inline-flex align-items-center justify-content-center" style="width: 58px; height: 58px;">
+                    <i class="fa-solid fa-circle-question fs-3"></i>
+                </div>
+                <h5 class="font-outfit fw-bold text-dark mb-2">Are you sure you want to end this session?</h5>
+                <p class="fs-8 text-muted mb-4" style="max-width: 320px;">This will reset the chat and clear all messages.</p>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 py-2 font-outfit fw-semibold fs-7" onclick="cancelCloseChatbot()">
+                        No
+                    </button>
+                    <button type="button" class="btn btn-danger rounded-pill px-4 py-2 font-outfit fw-bold fs-7 shadow-sm" onclick="confirmCloseChatbot()">
+                        Yes, End Chat
+                    </button>
+                </div>
+            </div>
+
+            <!-- Header -->
+            <div class="card-header bg-primary-blue text-white p-3 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar-circle-sm bg-warning text-dark fw-bold"><i class="fa-solid fa-robot"></i></div>
+                    <div>
+                        <h6 class="mb-0 fw-bold font-outfit fs-6">SAMVIT Scheme Advisor AI</h6>
+                        <span class="fs-9 opacity-75"><i class="fa-solid fa-circle text-success me-1"></i>Multilingual Welfare Advisor</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button" class="btn btn-sm btn-outline-light rounded-pill fs-8 py-0 px-2" onclick="resetChatbot()" title="Start New Chat">
+                        <i class="fa-solid fa-arrows-rotate me-1"></i>New Chat
+                    </button>
+                    <!-- Expand/Collapse Window Button -->
+                    <button type="button" class="btn btn-sm btn-outline-light rounded-circle p-0 d-inline-flex align-items-center justify-content-center" id="chatbotExpandBtn" onclick="toggleChatbotExpand()" title="Expand / Shrink Window" style="width: 28px; height: 28px; font-size: 14px;">
+                        <span id="chatbotExpandIcon">⤢</span>
+                    </button>
+                    <!-- Close button prompts confirmation warning before ending session -->
+                    <button type="button" class="btn-close btn-close-white ms-1" onclick="requestCloseChatbot()" title="Close Chat"></button>
+                </div>
+            </div>
+
+            <!-- Body Chat Logs -->
+            <div class="card-body p-3 bg-light-surface" id="chatLogs" style="flex:1; overflow-y:auto;">
+                <div class="chat-message bot-msg p-3 rounded-4 bg-white shadow-xs border mb-3 fs-7 position-relative">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-primary-blue text-white rounded-pill px-2 py-0 fs-9 font-outfit">SAMVIT AI</span>
+                        </div>
+                        <button class="bot-tts-btn" onclick="toggleSpeakMessage(this)" title="Listen to response">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                    <div class="bot-text-content">
+                        👋 <strong>Namaste! I am the SAMVIT Citizen Welfare AI Assistant.</strong><br><br>
+                        I can assist you across 35+ central &amp; state welfare schemes in English, हिंदी, मराठी, and regional languages. Ask questions about eligibility criteria, required documents, or financial benefits.
+                    </div>
+                    <div class="mt-3">
+                        <div class="text-muted fs-8 mb-2 fw-semibold">Quick Citizen Actions:</div>
+                        <div class="d-flex flex-wrap gap-1">
+                            <button class="btn btn-xs btn-outline-primary rounded-pill fs-8 py-1 px-2" onclick="sendQuickChat('find_scheme')">🔎 Find My Scheme</button>
+                            <button class="btn btn-xs btn-outline-primary rounded-pill fs-8 py-1 px-2" onclick="sendQuickChat('check_eligibility')">📋 Check Eligibility</button>
+                            <button class="btn btn-xs btn-outline-primary rounded-pill fs-8 py-1 px-2" onclick="sendQuickChat('required_docs')">📄 Required Documents</button>
+                            <button class="btn btn-xs btn-outline-primary rounded-pill fs-8 py-1 px-2" onclick="sendQuickChat('PM-KISAN Scheme')">🌾 PM-KISAN (Farmers)</button>
+                            <button class="btn btn-xs btn-outline-primary rounded-pill fs-8 py-1 px-2" onclick="sendQuickChat('Ayushman Bharat')">🏥 Ayushman Bharat</button>
+                            <button class="btn btn-xs btn-outline-primary rounded-pill fs-8 py-1 px-2" onclick="sendQuickChat('Disability Schemes')">♿ Divyangjan Welfare</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Pills Strip -->
+            <div class="bg-light border-top px-3 py-2 fs-8 overflow-auto text-nowrap d-flex gap-2" id="tryAskingPills">
+                <span class="text-muted fw-semibold">Try asking:</span>
+                <span class="badge bg-white text-dark border rounded-pill cursor-pointer px-2 py-1" onclick="sendQuickChat('What schemes are available for farmers?')">Farmers support</span>
+                <span class="badge bg-white text-dark border rounded-pill cursor-pointer px-2 py-1" onclick="sendQuickChat('How to get Ayushman Bharat health card?')">Ayushman Card</span>
+                <span class="badge bg-white text-dark border rounded-pill cursor-pointer px-2 py-1" onclick="sendQuickChat('Disability pension and assistive devices')">Divyangjan ADIP</span>
+                <span class="badge bg-white text-dark border rounded-pill cursor-pointer px-2 py-1" onclick="sendQuickChat('Scholarships for students with disabilities')">Scholarships</span>
+                <span class="badge bg-white text-dark border rounded-pill cursor-pointer px-2 py-1" onclick="sendQuickChat('How does Document OCR verification work?')">Document OCR</span>
+            </div>
+
+            <!-- Footer: Aligned Single Horizontal Flex Container (Input + Language + Mic + Send) -->
+            <div class="card-footer p-2 bg-white border-top">
+                <div class="chat-input-bar-container">
+                    <!-- Language Selector Pill (A/अ) -->
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-white border rounded-pill px-2 py-1 fs-8 fw-bold text-dark dropdown-toggle d-flex align-items-center gap-1 shadow-xs" type="button" id="chatLangDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Select Chat Language">
+                            <span id="chatLangBadge">A/अ</span>
+                        </button>
+                        <ul class="dropdown-menu shadow-sm fs-8 border-0 rounded-3 py-1" style="min-width: 140px; max-height: 260px; overflow-y: auto;">
+                            <li><button class="dropdown-item py-1" onclick="setChatLanguage('en', 'English')">English (en-IN)</button></li>
+                            <li><button class="dropdown-item py-1" onclick="setChatLanguage('hi', 'हिंदी')">हिंदी (hi-IN)</button></li>
+                            <li><button class="dropdown-item py-1" onclick="setChatLanguage('mr', 'मराठी')">मराठी (mr-IN)</button></li>
+                            <li><button class="dropdown-item py-1" onclick="setChatLanguage('gu', 'ગુજરાતી')">ગુજરાતી (gu-IN)</button></li>
+                            <li><button class="dropdown-item py-1" onclick="setChatLanguage('bn', 'বাংলা')">বাংলা (bn-IN)</button></li>
+                            <li><button class="dropdown-item py-1" onclick="setChatLanguage('ta', 'தமிழ்')">தமிழ் (ta-IN)</button></li>
+                            <li><button class="dropdown-item py-1" onclick="setChatLanguage('te', 'తెలుగు')">తెలుగు (te-IN)</button></li>
+                            <li><button class="dropdown-item py-1" onclick="setChatLanguage('kn', 'ಕನ್ನಡ')">ಕನ್ನಡ (kn-IN)</button></li>
+                            <li><button class="dropdown-item py-1" onclick="setChatLanguage('pa', 'ਪੰਜਾਬੀ')">ਪੰਜਾਬੀ (pa-IN)</button></li>
+                        </ul>
+                    </div>
+
+                    <!-- Text input -->
+                    <input type="text" id="chatInput" class="chat-input-field" placeholder="Ask about welfare schemes (e.g. किसान, Divyangjan, Ayushman)..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+
+                    <!-- Microphone Button -->
+                    <button class="chat-btn-circle chat-btn-mic" type="button" id="voiceMicBtn" onclick="toggleVoiceRecording()" title="Speak in your language">
+                        <i class="fa-solid fa-microphone" id="voiceMicIcon"></i>
+                    </button>
+
+                    <!-- Send Button -->
+                    <button class="chat-btn-circle btn-primary-gradient text-white shadow-xs" type="button" onclick="sendChatMessage()" title="Send Message">
+                        <i class="fa-solid fa-paper-plane fs-7"></i>
+                    </button>
+                </div>
+                <div id="voiceStatus" class="fs-9 text-muted px-2 pt-1 text-center" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- Chat Trigger FAB Button (myScheme style circular icon) -->
+        <button class="chatbot-fab-btn shadow-lg" onclick="toggleChatbot()" title="SAMVIT AI Advisor" aria-label="Open SAMVIT AI Advisor">
+            <i class="fa-solid fa-robot"></i>
+        </button>
+    </div>
+
+    <!-- National Government Portal Footer -->
+    <footer class="bg-dark-secondary text-white py-4 mt-4 border-top border-warning border-3">
+        <div class="container px-lg-5">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="SAMVIT Logo" class="navbar-logo" width="44" height="44">
+                        <div>
+                            <h5 class="font-outfit fw-extrabold text-white mb-0 fs-5">SAMVIT</h5>
+                            <span class="fs-8 text-accent">Explainable & Multilingual Welfare AI</span>
+                        </div>
+                    </div>
+                    <p class="fs-7 text-gray-300 mb-2">
+                        SAMVIT is an Explainable and Multilingual AI Framework for Citizen Welfare Benefit Discovery, Document Inconsistency Detection, and Inclusive Public-Service Access.
+                    </p>
+                    <p class="fs-8 text-warning fst-italic mb-2">
+                        "Explainable welfare discovery. Automated document verification. Inclusive public services."
+                    </p>
+                    <div class="d-flex gap-3 text-accent fs-6">
+                        <i class="fa-solid fa-shield-halved" title="256-bit SSL Security"></i>
+                        <i class="fa-solid fa-building-columns" title="Ministry & Direct Benefit Transfer Integration"></i>
+                        <i class="fa-solid fa-scale-balanced" title="Transparent Rule-Based Eligibility Engine"></i>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="font-outfit fw-bold text-accent mb-2 fs-7">Quick Navigation</h6>
+                    <ul class="list-unstyled fs-8 space-y-1 mb-0">
+                        <li class="mb-1"><a href="{{ url_for('index') }}" class="text-gray-300 text-decoration-none hover-white">Home Portal</a></li>
+                        <li class="mb-1"><a href="{{ url_for('schemes.smart_match') }}" class="text-gray-300 text-decoration-none hover-white">Eligibility Checker</a></li>
+                        <li class="mb-1"><a href="{{ url_for('schemes.list_schemes') }}" class="text-gray-300 text-decoration-none hover-white">Browse Schemes</a></li>
+                        <li class="mb-1"><a href="{{ url_for('documents.checker') }}" class="text-gray-300 text-decoration-none hover-white">Document Checker</a></li>
+                        <li class="mb-1"><a href="{{ url_for('helpdesk.helpdesk') }}" class="text-gray-300 text-decoration-none hover-white">Help Desk & FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <h6 class="font-outfit fw-bold text-accent mb-2 fs-7">Welfare Sectors</h6>
+                    <ul class="list-unstyled fs-8 space-y-1 mb-0">
+                        <li class="mb-1"><a href="{{ url_for('schemes.list_schemes', category='Agriculture') }}" class="text-gray-300 text-decoration-none hover-white">Agriculture & Farmers</a></li>
+                        <li class="mb-1"><a href="{{ url_for('schemes.list_schemes', category='Healthcare') }}" class="text-gray-300 text-decoration-none hover-white">Healthcare & Insurance</a></li>
+                        <li class="mb-1"><a href="{{ url_for('schemes.list_schemes', category='Education') }}" class="text-gray-300 text-decoration-none hover-white">Education & Scholarships</a></li>
+                        <li class="mb-1"><a href="{{ url_for('schemes.list_schemes', category='Women & Child') }}" class="text-gray-300 text-decoration-none hover-white">Women & Child Welfare</a></li>
+                        <li><a href="{{ url_for('schemes.list_schemes', category='Pension') }}" class="text-gray-300 text-decoration-none hover-white">Pensions & Social Security</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="font-outfit fw-bold text-accent mb-2 fs-7">Citizen Helpline</h6>
+                    <div class="fs-8 text-gray-300 mb-1">
+                        <i class="fa-solid fa-phone text-warning me-2"></i> Helpline: 1800-11-SAMVIT
+                    </div>
+                    <div class="fs-8 text-gray-300 mb-2">
+                        <i class="fa-solid fa-envelope text-warning me-2"></i> helpdesk@samvit.gov.in
+                    </div>
+                    <div class="fs-8 text-gray-300">
+                        <i class="fa-solid fa-clock text-warning me-2"></i> Hours: Mon-Sat (9:00 AM - 6:00 PM)
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center fs-8 text-gray-400">
+                <div>© 2026 SAMVIT - Explainable and Multilingual AI Framework. All Rights Reserved.</div>
+                <div class="d-flex gap-3 mt-2 mt-md-0">
+                    <span>Privacy Policy</span> | <span>Terms of Service</span> | <span>Open Data Portal</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Application JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    {% block scripts %}{% endblock %}
+    {% block extra_js %}{% endblock %}
+
+<script>
+document.querySelectorAll('*').forEach(el=>{
+    if(el.scrollWidth>window.innerWidth){
+        console.log(el);
+    }
+});
+</script>
+
+
+    <!-- Hidden Google Translate Element -->
+    <div id="google_translate_element" style="display:none;"></div>
+    <script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,hi,mr,gu,bn,ta,te,kn,ml,pa,or,as,ur',
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
+
+    <script>
+    // Supported SAKSHAM Indian Languages Registry
+    var SAKSHAM_LANGS = {
+        'en': 'English',
+        'hi': 'हिंदी (Hindi)',
+        'mr': 'मराठी (Marathi)',
+        'gu': 'ગુજરાતી (Gujarati)',
+        'bn': 'বাংলা (Bengali)',
+        'ta': 'தமிழ் (Tamil)',
+        'te': 'తెలుగు (Telugu)',
+        'kn': 'ಕನ್ನಡ (Kannada)',
+        'ml': 'മലയാളം (Malayalam)',
+        'pa': 'ਪੰਜਾਬੀ (Punjabi)',
+        'or': 'ଓଡ଼ିଆ (Odia)',
+        'as': 'অসমীয়া (Assamese)',
+        'ur': 'اردو (Urdu)'
+    };
+
+    // Dark / Light Mode Toggle Logic
+    function toggleTheme() {
+        var body = document.body;
+        var isDark = body.classList.toggle('dark-mode');
+        var html = document.documentElement;
+        var icon = document.getElementById('themeToggleIcon');
+        var label = document.getElementById('themeToggleLabel');
+        
+        if (isDark) {
+            html.setAttribute('data-bs-theme', 'dark');
+            localStorage.setItem('saksham_theme', 'dark');
+            if (icon) icon.className = 'fa-solid fa-sun me-1 text-warning';
+            if (label) label.innerText = 'Light Mode';
+        } else {
+            html.setAttribute('data-bs-theme', 'light');
+            localStorage.setItem('saksham_theme', 'light');
+            if (icon) icon.className = 'fa-solid fa-moon me-1 text-accent';
+            if (label) label.innerText = 'Dark Mode';
+        }
+    }
+
+    // Translation Engine Cookie & DOM Logic
+    function setTranslateCookie(code) {
+        if (!code || code === 'en') {
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=" + window.location.hostname + "; path=/;";
+            document.cookie = "googtrans=/en/en; path=/;";
+            document.cookie = "googtrans=/en/en; domain=" + window.location.hostname + "; path=/;";
+        } else {
+            document.cookie = "googtrans=/en/" + code + "; path=/;";
+            document.cookie = "googtrans=/en/" + code + "; domain=" + window.location.hostname + "; path=/;";
+        }
+    }
+
+    function switchLang(code, label) {
+        var displayLabel = label || SAKSHAM_LANGS[code] || 'English';
+        var el = document.getElementById('currentLangLabel');
+        if (el) el.innerText = displayLabel;
+        var prevLang = sessionStorage.getItem('saksham_lang') || localStorage.getItem('saksham_lang') || 'en';
+        sessionStorage.setItem('saksham_lang', code);
+        localStorage.setItem('saksham_lang', code);
+        
+        setTranslateCookie(code);
+
+        var selectEl = document.querySelector('.goog-te-combo');
+        if (selectEl) {
+            selectEl.value = code;
+            selectEl.dispatchEvent(new Event('change'));
+        }
+        
+        if (prevLang !== code) {
+            window.location.reload();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Auto-load Dark/Light Theme Preference
+        var savedTheme = localStorage.getItem('saksham_theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.documentElement.setAttribute('data-bs-theme', 'dark');
+            var icon = document.getElementById('themeToggleIcon');
+            var label = document.getElementById('themeToggleLabel');
+            if (icon) icon.className = 'fa-solid fa-sun me-1 text-warning';
+            if (label) label.innerText = 'Light Mode';
+        }
+
+        // Auto-close any open dropdown when opening another dropdown
+        document.addEventListener('show.bs.dropdown', function (event) {
+            document.querySelectorAll('.dropdown-menu.show').forEach(function (openMenu) {
+                var toggleBtn = openMenu.previousElementSibling || openMenu.parentElement.querySelector('[data-bs-toggle="dropdown"]');
+                if (toggleBtn && toggleBtn !== event.target && !toggleBtn.contains(event.target)) {
+                    var instance = bootstrap.Dropdown.getInstance(toggleBtn);
+                    if (instance) {
+                        instance.hide();
+                    } else {
+                        openMenu.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        var savedLang = sessionStorage.getItem('saksham_lang') || localStorage.getItem('saksham_lang');
+        if (!savedLang) {
+            var cookieMatch = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([a-zA-Z\-]+)/);
+            if (cookieMatch && cookieMatch[1]) {
+                savedLang = cookieMatch[1];
+            }
+        }
+        var el = document.getElementById('currentLangLabel');
+        if (el) {
+            if (savedLang && SAKSHAM_LANGS[savedLang]) {
+                el.innerText = SAKSHAM_LANGS[savedLang];
+            } else {
+                el.innerText = 'English';
+            }
+        }
+    });
+    </script>
+</body>
+</html>

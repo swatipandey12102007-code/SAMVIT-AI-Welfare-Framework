@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}Loan & EMI Calculator | SAKSHAM Platform{% endblock %}
+
+{% block content %}
+<section class="bg-primary-blue text-white py-5">
+    <div class="container">
+        <span class="badge bg-warning text-dark px-4 py-2 rounded-pill fw-bold shadow-sm mb-3">
+            <i class="fa-solid fa-calculator me-2"></i>
+            Financial Repayment Estimator
+        </span>
+        <h1 class="font-outfit fw-extrabold mb-2">Loan EMI & Repayment Calculator</h1>
+        <p class="fs-7 text-white-50 mb-0">
+            Calculate your monthly EMI, total interest liability, total repayment, and view a complete month-by-month amortization schedule with moratorium period support.
+        </p>
+    </div>
+</section>
+
+<div class="container py-5">
+    {% if selected_scheme %}
+    <div class="alert alert-info border-0 rounded-4 shadow-xs mb-4 d-flex align-items-center justify-content-between">
+        <div>
+            <i class="fa-solid fa-building-columns me-2"></i>
+            Prefilled parameters from scheme: <strong>{{ selected_scheme.title }}</strong> ({{ selected_scheme.category }})
+        </div>
+        <a href="{{ url_for('calculator.index') }}" class="btn btn-outline-primary btn-sm rounded-pill">Reset to Defaults</a>
+    </div>
+    {% endif %}
+
+    <div class="row g-4">
+        <!-- Input Controls Card -->
+        <div class="col-lg-5">
+            <div class="card border-0 rounded-5 shadow-lg overflow-hidden bg-white p-4">
+                <h4 class="font-outfit fw-bold text-primary-blue mb-4 pb-2 border-bottom">
+                    <i class="fa-solid fa-sliders me-2"></i> Calculator Inputs
+                </h4>
+
+                <form method="GET" action="{{ url_for('calculator.index') }}">
+                    {% if selected_scheme %}
+                    <input type="hidden" name="scheme_id" value="{{ selected_scheme.id }}">
+                    {% endif %}
+
+                    <!-- Loan Amount -->
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label font-outfit fw-bold fs-7 mb-0">Required Loan Amount (₹)</label>
+                            <span class="fs-7 font-outfit fw-extrabold text-primary-blue" id="loanAmountDisplay">₹{{ "{:,.0f}".format(loan_amount) }}</span>
+                        </div>
+                        <input type="range" class="form-range" id="loanAmountRange" min="10000" max="10000000" step="10000" value="{{ loan_amount }}" oninput="updateRangeDisplays()">
+                        <input type="number" name="loan_amount" id="loanAmountInput" class="form-control rounded-3 fs-7 mt-2" value="{{ loan_amount }}" step="5000" oninput="syncInputsFromNumber()" required>
+                    </div>
+
+                    <!-- Annual Interest Rate -->
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label font-outfit fw-bold fs-7 mb-0">Annual Interest Rate (%)</label>
+                            <span class="fs-7 font-outfit fw-extrabold text-primary-blue" id="interestRateDisplay">{{ interest_rate }}%</span>
+                        </div>
+                        <input type="range" class="form-range" id="interestRateRange" min="5.0" max="24.0" step="0.25" value="{{ interest_rate }}" oninput="updateRangeDisplays()">
+                        <input type="number" name="interest_rate" id="interestRateInput" class="form-control rounded-3 fs-7 mt-2" value="{{ interest_rate }}" step="0.1" oninput="syncInputsFromNumber()" required>
+                    </div>
+
+                    <!-- Tenure (Months) -->
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label font-outfit fw-bold fs-7 mb-0">Loan Tenure (Months)</label>
+                            <span class="fs-7 font-outfit fw-extrabold text-primary-blue" id="tenureDisplay">{{ tenure_months }} Months ({{ (tenure_months / 12)|round(1) }} Yrs)</span>
+                        </div>
+                        <input type="range" class="form-range" id="tenureRange" min="6" max="120" step="6" value="{{ tenure_months }}" oninput="updateRangeDisplays()">
+                        <input type="number" name="tenure_months" id="tenureInput" class="form-control rounded-3 fs-7 mt-2" value="{{ tenure_months }}" min="6" max="120" oninput="syncInputsFromNumber()" required>
+                    </div>
+
+                    <!-- Moratorium Period (Months) -->
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label font-outfit fw-bold fs-7 mb-0">Moratorium Period (Months)</label>
+                            <span class="fs-7 font-outfit fw-extrabold text-warning" id="moratoriumDisplay">{{ moratorium_months }} Months</span>
+                        </div>
+                        <input type="range" class="form-range" id="moratoriumRange" min="0" max="24" step="1" value="{{ moratorium_months }}" oninput="updateRangeDisplays()">
+                        <input type="number" name="moratorium_months" id="moratoriumInput" class="form-control rounded-3 fs-7 mt-2" value="{{ moratorium_months }}" min="0" max="24" oninput="syncInputsFromNumber()">
+                        <small class="text-muted fs-8 d-block mt-1">During the moratorium period, interest-only payments are calculated.</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 rounded-pill py-3 font-outfit fw-bold text-dark shadow-md">
+                        <i class="fa-solid fa-calculator me-2"></i> Recalculate EMI & Amortization
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Output Calculation Summary & Schedule -->
+        <div class="col-lg-7">
+            {% if calc %}
+            <div class="card border-0 rounded-5 shadow-lg overflow-hidden bg-white p-4 mb-4">
+                <h4 class="font-outfit fw-bold text-primary-blue mb-4 pb-2 border-bottom">
+                    <i class="fa-solid fa-chart-pie me-2"></i> Repayment Summary
+                </h4>
+
+                <!-- Summary Stat Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-primary-blue text-white rounded-4 shadow-sm text-center">
+                            <span class="fs-8 text-uppercase opacity-75 d-block font-outfit">Monthly EMI</span>
+                            <h3 class="font-outfit fw-extrabold mb-0">₹{{ "{:,.0f}".format(calc.monthly_emi) }}</h3>
+                            <small class="fs-9 opacity-75">Per Month</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-warning-subtle border border-warning-subtle text-dark rounded-4 text-center">
+                            <span class="fs-8 text-uppercase text-muted fw-bold d-block font-outfit">Total Interest</span>
+                            <h3 class="font-outfit fw-extrabold text-dark mb-0">₹{{ "{:,.0f}".format(calc.total_interest) }}</h3>
+                            <small class="fs-9 text-muted">Over Loan Term</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-success-subtle border border-success-subtle text-dark rounded-4 text-center">
+                            <span class="fs-8 text-uppercase text-muted fw-bold d-block font-outfit">Total Outflow</span>
+                            <h3 class="font-outfit fw-extrabold text-success mb-0">₹{{ "{:,.0f}".format(calc.total_payment) }}</h3>
+                            <small class="fs-9 text-muted">Principal + Interest</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breakdown Progress Bar -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between fs-8 font-outfit fw-bold mb-1">
+                        <span class="text-primary-blue">Principal: ₹{{ "{:,.0f}".format(calc.principal) }} ({{ ((calc.principal / calc.total_payment) * 100)|round(1) }}%)</span>
+                        <span class="text-warning">Interest: ₹{{ "{:,.0f}".format(calc.total_interest) }} ({{ ((calc.total_interest / calc.total_payment) * 100)|round(1) }}%)</span>
+                    </div>
+                    <div class="progress rounded-pill style-progress" style="height: 12px;">
+                        <div class="progress-bar bg-primary-blue" style="width: {{ (calc.principal / calc.total_payment) * 100 }}%;"></div>
+                        <div class="progress-bar bg-warning" style="width: {{ (calc.total_interest / calc.total_payment) * 100 }}%;"></div>
+                    </div>
+                </div>
+
+                <div class="fs-8 text-muted fst-italic">
+                    <i class="fa-solid fa-circle-info text-warning me-1"></i> {{ calc.disclaimer }}
+                </div>
+            </div>
+
+            <!-- Month-by-Month Amortization Schedule Table -->
+            <div class="card border-0 rounded-5 shadow-lg overflow-hidden bg-white p-4">
+                <h5 class="font-outfit fw-bold text-primary-blue mb-3">
+                    <i class="fa-solid fa-table me-2"></i> Month-by-Month Amortization Schedule (First 24 Months)
+                </h5>
+
+                <div class="table-responsive" style="max-height: 360px; overflow-y: auto;">
+                    <table class="table table-hover table-striped align-middle fs-8 mb-0">
+                        <thead class="bg-light sticky-top font-outfit">
+                            <tr>
+                                <th>Month #</th>
+                                <th>Phase</th>
+                                <th>EMI (₹)</th>
+                                <th>Principal Paid (₹)</th>
+                                <th>Interest Paid (₹)</th>
+                                <th>Remaining Balance (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in calc.schedule[:24] %}
+                            <tr>
+                                <td class="fw-bold">Month {{ row.month }}</td>
+                                <td>
+                                    {% if 'Moratorium' in row.phase %}
+                                    <span class="badge bg-warning text-dark fs-9">{{ row.phase }}</span>
+                                    {% else %}
+                                    <span class="badge bg-success text-white fs-9">{{ row.phase }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="fw-bold text-primary-blue">₹{{ "{:,.2f}".format(row.emi) }}</td>
+                                <td>₹{{ "{:,.2f}".format(row.principal_paid) }}</td>
+                                <td class="text-danger">₹{{ "{:,.2f}".format(row.interest_paid) }}</td>
+                                <td class="fw-semibold">₹{{ "{:,.2f}".format(row.remaining_balance) }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function updateRangeDisplays() {
+    var amt = document.getElementById('loanAmountRange').value;
+    var rate = document.getElementById('interestRateRange').value;
+    var tenure = document.getElementById('tenureRange').value;
+    var mor = document.getElementById('moratoriumRange').value;
+
+    document.getElementById('loanAmountInput').value = amt;
+    document.getElementById('interestRateInput').value = rate;
+    document.getElementById('tenureInput').value = tenure;
+    document.getElementById('moratoriumInput').value = mor;
+
+    document.getElementById('loanAmountDisplay').innerText = '₹' + Number(amt).toLocaleString();
+    document.getElementById('interestRateDisplay').innerText = rate + '%';
+    document.getElementById('tenureDisplay').innerText = tenure + ' Months (' + (tenure/12).toFixed(1) + ' Yrs)';
+    document.getElementById('moratoriumDisplay').innerText = mor + ' Months';
+}
+
+function syncInputsFromNumber() {
+    var amt = document.getElementById('loanAmountInput').value;
+    var rate = document.getElementById('interestRateInput').value;
+    var tenure = document.getElementById('tenureInput').value;
+    var mor = document.getElementById('moratoriumInput').value;
+
+    document.getElementById('loanAmountRange').value = amt;
+    document.getElementById('interestRateRange').value = rate;
+    document.getElementById('tenureRange').value = tenure;
+    document.getElementById('moratoriumRange').value = mor;
+
+    document.getElementById('loanAmountDisplay').innerText = '₹' + Number(amt).toLocaleString();
+    document.getElementById('interestRateDisplay').innerText = rate + '%';
+    document.getElementById('tenureDisplay').innerText = tenure + ' Months (' + (tenure/12).toFixed(1) + ' Yrs)';
+    document.getElementById('moratoriumDisplay').innerText = mor + ' Months';
+}
+</script>
+{% endblock %}
